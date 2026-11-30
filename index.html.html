@@ -1,0 +1,1609 @@
+<!DOCTYPE html>
+<html><head><style>
+    :root {
+      --bg-page: #f5f7fa;
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal de Ventas — J&amp;M TELECOM</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #f4f6f9;
+      color: #0f172a;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.45;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .min-h-screen {
+      min-height: 100vh;
+    }
+
+    .flex { display: flex; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .flex-1 { flex: 1 1 0%; }
+    .shrink-0 { flex-shrink: 0; }
+    .items-center { align-items: center; }
+    .items-start { align-items: flex-start; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-3\.5 { gap: 0.875rem; }
+    .gap-4 { gap: 1rem; }
+    .gap-6 { gap: 1.5rem; }
+    .space-y-1 > * + * { margin-top: 0.25rem; }
+    .space-y-1\.5 > * + * { margin-top: 0.375rem; }
+    .space-y-2 > * + * { margin-top: 0.5rem; }
+    .space-y-2\.5 > * + * { margin-top: 0.625rem; }
+    .space-y-3 > * + * { margin-top: 0.75rem; }
+    .space-y-3\.5 > * + * { margin-top: 0.875rem; }
+    .space-y-4 > * + * { margin-top: 1rem; }
+    .space-y-5 > * + * { margin-top: 1.25rem; }
+    .space-y-6 > * + * { margin-top: 1.5rem; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+    }
+
+    @media (min-width: 768px) {
+      .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (min-width: 1024px) {
+      .lg\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .lg\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .lg\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+      .lg\:col-span-4 { grid-column: span 4 / span 4; }
+      .lg\:col-span-8 { grid-column: span 8 / span 8; }
+    }
+
+    .max-w-6xl { max-width: 72rem; }
+    .w-full { width: 100%; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+    .py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+    .p-3\.5 { padding: 0.875rem; }
+    .p-4 { padding: 1rem; }
+    .p-5 { padding: 1.25rem; }
+    .p-6 { padding: 1.5rem; }
+    .pb-2 { padding-bottom: 0.5rem; }
+    .pb-4 { padding-bottom: 1rem; }
+    .pt-1 { padding-top: 0.25rem; }
+    .pt-2 { padding-top: 0.5rem; }
+    .pt-3 { padding-top: 0.75rem; }
+    .mt-0\.5 { margin-top: 0.125rem; }
+    .mt-1 { margin-top: 0.25rem; }
+    .mt-3 { margin-top: 0.75rem; }
+
+    .bg-white { background-color: #ffffff; }
+    .border-b { border-bottom: 1px solid #e2e8f0; }
+    .border-t { border-top: 1px solid #e2e8f0; }
+    .border-slate-200 { border-color: #e2e8f0; }
+    .text-slate-900 { color: #0f172a; }
+    .text-slate-800 { color: #1e293b; }
+    .text-slate-700 { color: #334155; }
+    .text-slate-600 { color: #475569; }
+    .text-slate-500 { color: #64748b; }
+    .text-white { color: #ffffff; }
+    .text-xs { font-size: 0.75rem; line-height: 1rem; }
+    .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+    .text-base { font-size: 1rem; line-height: 1.5rem; }
+    .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .font-extrabold { font-weight: 800; }
+    .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .whitespace-pre-wrap { white-space: pre-wrap; }
+    .whitespace-nowrap { white-space: nowrap; }
+    .overflow-x-auto { overflow-x: auto; }
+    .overflow-y-auto { overflow-y: auto; }
+    .rounded-lg { border-radius: 0.5rem; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-full { border-radius: 9999px; }
+
+    button, input, label {
+      font-family: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .surface-card {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+
+    .surface-panel {
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+    }
+
+    .nav-tab-btn {
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+    }
+
+    .nav-tab-active {
+      background-color: #0f294a;
+      color: #ffffff;
+      box-shadow: 0 4px 10px rgba(15, 41, 74, 0.18);
+    }
+
+    .nav-tab-idle {
+      color: #475569;
+      background-color: #f8fafc;
+      border-color: #e2e8f0;
+    }
+
+    .nav-tab-idle:hover {
+      background-color: #eef2f7;
+      color: #0f172a;
+    }
+
+    .doc-filter-btn {
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid #e2e8f0;
+      background-color: #f8fafc;
+      color: #334155;
+      transition: all 0.15s ease;
+    }
+
+    .doc-filter-btn:hover {
+      background-color: #e2e8f0;
+      color: #0f172a;
+    }
+
+    .doc-filter-btn-active {
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid #0f294a;
+      background-color: #0f294a;
+      color: #ffffff;
+    }
+
+    .action-btn-primary {
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid #0f294a;
+      background-color: #0f294a;
+      color: #ffffff;
+      transition: background-color 0.15s ease;
+    }
+
+    .action-btn-primary:hover {
+      background-color: #183b69;
+    }
+
+    .action-btn-accent {
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid #0284c7;
+      background-color: #0284c7;
+      color: #ffffff;
+      transition: background-color 0.15s ease;
+    }
+
+    .action-btn-accent:hover {
+      background-color: #0369a1;
+    }
+
+    .action-btn-secondary {
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid #cbd5e1;
+      background-color: #ffffff;
+      color: #334155;
+      transition: background-color 0.15s ease;
+    }
+
+    .action-btn-secondary:hover {
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Notificaciones -->
+  <div id="toast-area" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm pointer-events-none"><div class="pointer-events-auto bg-[#0f294a] text-white text-xs font-medium px-4 py-2.5 rounded-xl shadow-lg transition-opacity duration-300">Cambios aplicados.</div></div>
+
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Cabecera clara y profesional -->
+    <header class="bg-white border-b border-slate-200 px-4 sm:px-6 py-4">
+      <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3.5">
+          <svg class="h-10 w-auto shrink-0" viewBox="0 0 250 64" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="J&amp;M TELECOM">
+            <path d="M18 12H26V36C26 42.2 21.8 46 15.6 46C11.5 46 8.5 44.2 7 41.3L13.2 37.6C14 39 15 39.6 16.1 39.6C17.5 39.6 18 38.6 18 36.2V12Z" fill="#0f294a"></path>
+            <path d="M54 28C49 25 45 21.8 45 17.8C45 14.6 47.6 12.5 51.2 12.5C54.6 12.5 57 14.5 57.5 17.4L64.2 15.7C63.1 10.4 58.2 6.8 51.2 6.8C43.5 6.8 38 11.2 38 17.9C38 22.2 40.3 25.8 44.2 28.8C38.5 31.3 35.5 35.1 35.5 39.8C35.5 45.8 40.6 49.8 48.2 49.8C53.4 49.8 57.6 47.9 60.5 44.7L63.8 48.8H71.8L65.3 40.3C67.5 37.4 68.8 33.9 69.4 30H62.5C62.1 32.2 61.4 34.1 60.4 35.8L54 28ZM48.8 44.1C44.8 44.1 42.5 42.1 42.5 39.2C42.5 36.5 44.6 34.3 48.7 32.5L56.2 40.4C54.2 42.8 51.7 44.1 48.8 44.1Z" fill="#0284c7"></path>
+            <path d="M77 46V12H86.5L97.5 31.8L108.5 12H118V46H110.2V25.2L99.8 42.2H95.1L84.8 25.2V46H77Z" fill="#0f294a"></path>
+            <path d="M122 16C128.5 16 133 20.5 133 27" stroke="#0284c7" stroke-width="2.4" stroke-linecap="round"></path>
+            <path d="M122 10.5C132 10.5 138.5 17.2 138.5 27" stroke="#0f294a" stroke-width="2.4" stroke-linecap="round"></path>
+            <text x="8" y="60" fill="#0f294a" font-family="Inter, sans-serif" font-size="11" font-weight="700" letter-spacing="3.5">TELECOM</text>
+          </svg>
+          <div class="h-7 w-px bg-slate-200 hidden sm:block"></div>
+          <div>
+            <h1 class="text-base sm:text-lg font-extrabold text-slate-900">Portal de Ventas</h1>
+            <p class="text-xs text-slate-500">Documentos, plantillas y proceso comercial</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button type="button" id="btn-edit-mode" onclick="toggleEditMode()" class="action-btn-secondary">Editar página</button>
+          <button type="button" onclick="exportPortalHtml()" class="action-btn-primary">
+            Guardar cambios
+          </button>
+        </div>
+      </div>
+
+      <!-- Barra de edición -->
+      <div id="edit-toolbar" class="max-w-6xl mx-auto mt-3 pt-3 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs hidden">
+        <span class="text-slate-600 font-medium">Modo edición activo: haz clic en cualquier texto para modificarlo.</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="addCourseLesson()" class="action-btn-secondary">
+            + Agregar clase al curso
+          </button>
+          <button type="button" onclick="addDocumentItem()" class="action-btn-secondary">
+            + Agregar documento
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 3 pestañas: Vender y cerrar en la 3ra posición -->
+    <nav class="bg-white border-b border-slate-200 px-4 sm:px-6">
+      <div class="max-w-6xl mx-auto flex gap-1.5 overflow-x-auto py-2">
+        <button type="button" id="tab-btn-documentos" onclick="selectTab('documentos')" class="nav-tab-btn nav-tab-active whitespace-nowrap">
+          1. Documentos
+        </button>
+        <button type="button" id="tab-btn-plantilla" onclick="selectTab('plantilla')" class="nav-tab-btn nav-tab-idle whitespace-nowrap">
+          2. Plantilla
+        </button>
+        <button type="button" id="tab-btn-vender" onclick="selectTab('vender')" class="nav-tab-btn nav-tab-idle whitespace-nowrap">
+          3. Vender y cerrar
+        </button>
+      </div>
+    </nav>
+
+    <!-- Contenido principal -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+      <!-- ===================================================================== -->
+      <!-- PESTAÑA 1: DOCUMENTOS                                                 -->
+      <!-- ===================================================================== -->
+      <section id="tab-documentos" class="space-y-5">
+        <div class="surface-card p-5 sm:p-6 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200">
+            <div>
+              <h2 class="text-base sm:text-lg font-bold text-slate-900">Documentos y Oferta Comercial</h2>
+              <p class="text-xs text-slate-500 mt-0.5">Visualiza o descarga parrillas, planes, PDFs, notas, imágenes y videos.</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5" id="doc-filter-bar">
+              <button type="button" onclick="setDocFilter('Todos')" class="doc-filter-btn-active">Todos</button>
+              <button type="button" onclick="setDocFilter('Parrillas')" class="doc-filter-btn">Parrillas</button>
+              <button type="button" onclick="setDocFilter('Planes')" class="doc-filter-btn">Planes</button>
+              <button type="button" onclick="setDocFilter('Otros')" class="doc-filter-btn">Notas / Imágenes / Videos</button>
+            </div>
+          </div>
+
+          <div id="documents-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div class="surface-panel p-4 flex flex-col justify-between gap-3.5">
+          <div class="space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-semibold text-[#0369a1]">Planes</span>
+              
+            </div>
+            <h4 onblur="updateDocField(0, 'title', this.textContent)" class="text-sm font-bold text-slate-900">Planes y Promociones — Lima</h4>
+            <p onblur="updateDocField(0, 'description', this.textContent)" class="text-xs text-slate-500">Tarifas y promociones vigentes para Lima.</p>
+            <p onblur="updateDocField(0, 'noteText', this.textContent)" class="text-xs text-slate-700 pt-1">HV AGOSTO_Lima.pdf</p>
+          </div>
+
+          
+
+          <div class="flex items-center gap-2 pt-1">
+            <button type="button" onclick="previewDocument(0)" class="action-btn-secondary flex-1">
+              Ver
+            </button>
+            <button type="button" onclick="downloadDocument(0)" class="action-btn-primary flex-1">
+              Descargar
+            </button>
+          </div>
+        </div>
+      
+        <div class="surface-panel p-4 flex flex-col justify-between gap-3.5">
+          <div class="space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-semibold text-[#0369a1]">Planes</span>
+              
+            </div>
+            <h4 onblur="updateDocField(1, 'title', this.textContent)" class="text-sm font-bold text-slate-900">Planes y Promociones — Provincia</h4>
+            <p onblur="updateDocField(1, 'description', this.textContent)" class="text-xs text-slate-500">Tarifas y promociones vigentes para Provincia.</p>
+            <p onblur="updateDocField(1, 'noteText', this.textContent)" class="text-xs text-slate-700 pt-1">HV AGOSTO_Provincias.pdf</p>
+          </div>
+
+          
+
+          <div class="flex items-center gap-2 pt-1">
+            <button type="button" onclick="previewDocument(1)" class="action-btn-secondary flex-1">
+              Ver
+            </button>
+            <button type="button" onclick="downloadDocument(1)" class="action-btn-primary flex-1">
+              Descargar
+            </button>
+          </div>
+        </div>
+      
+        <div class="surface-panel p-4 flex flex-col justify-between gap-3.5">
+          <div class="space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-semibold text-[#0369a1]">Planes</span>
+              
+            </div>
+            <h4 onblur="updateDocField(2, 'title', this.textContent)" class="text-sm font-bold text-slate-900">Planes Gamer</h4>
+            <p onblur="updateDocField(2, 'description', this.textContent)" class="text-xs text-slate-500">Planes orientados a gaming.</p>
+            <p onblur="updateDocField(2, 'noteText', this.textContent)" class="text-xs text-slate-700 pt-1">HV AGOSTO_PLANES GAMER WIN.pdf</p>
+          </div>
+
+          
+
+          <div class="flex items-center gap-2 pt-1">
+            <button type="button" onclick="previewDocument(2)" class="action-btn-secondary flex-1">
+              Ver
+            </button>
+            <button type="button" onclick="downloadDocument(2)" class="action-btn-primary flex-1">
+              Descargar
+            </button>
+          </div>
+        </div>
+      
+        <div class="surface-panel p-4 flex flex-col justify-between gap-3.5">
+          <div class="space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-semibold text-[#0369a1]">Parrillas</span>
+              
+            </div>
+            <h4 onblur="updateDocField(3, 'title', this.textContent)" class="text-sm font-bold text-slate-900">Parrilla WIN TV Premium / LIGA 1 MAX PREMIUM</h4>
+            <p onblur="updateDocField(3, 'description', this.textContent)" class="text-xs text-slate-500">Canales incluidos en WIN TV Premium.</p>
+            <p onblur="updateDocField(3, 'noteText', this.textContent)" class="text-xs text-slate-700 pt-1">CANALES WIN .pdf</p>
+          </div>
+
+          
+
+          <div class="flex items-center gap-2 pt-1">
+            <button type="button" onclick="previewDocument(3)" class="action-btn-secondary flex-1">
+              Ver
+            </button>
+            <button type="button" onclick="downloadDocument(3)" class="action-btn-primary flex-1">
+              Descargar
+            </button>
+          </div>
+        </div>
+      
+        <div class="surface-panel p-4 flex flex-col justify-between gap-3.5">
+          <div class="space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-semibold text-[#0369a1]">Parrillas</span>
+              
+            </div>
+            <h4 onblur="updateDocField(4, 'title', this.textContent)" class="text-sm font-bold text-slate-900">Parrilla DGO HOGAR</h4>
+            <p onblur="updateDocField(4, 'description', this.textContent)" class="text-xs text-slate-500">Canales de DGO Hogar.</p>
+            <p onblur="updateDocField(4, 'noteText', this.textContent)" class="text-xs text-slate-700 pt-1">channel_hogar.png</p>
+          </div>
+
+          
+
+          <div class="flex items-center gap-2 pt-1">
+            <button type="button" onclick="previewDocument(4)" class="action-btn-secondary flex-1">
+              Ver
+            </button>
+            <button type="button" onclick="downloadDocument(4)" class="action-btn-primary flex-1">
+              Descargar
+            </button>
+          </div>
+        </div>
+      
+        <div class="surface-panel p-4 flex flex-col justify-between gap-3.5">
+          <div class="space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-semibold text-[#0369a1]">Parrillas</span>
+              
+            </div>
+            <h4 onblur="updateDocField(5, 'title', this.textContent)" class="text-sm font-bold text-slate-900">Parrilla DGO Full</h4>
+            <p onblur="updateDocField(5, 'description', this.textContent)" class="text-xs text-slate-500">Canales de DGO Full.</p>
+            <p onblur="updateDocField(5, 'noteText', this.textContent)" class="text-xs text-slate-700 pt-1">unnamed.jpg</p>
+          </div>
+
+          
+
+          <div class="flex items-center gap-2 pt-1">
+            <button type="button" onclick="previewDocument(5)" class="action-btn-secondary flex-1">
+              Ver
+            </button>
+            <button type="button" onclick="downloadDocument(5)" class="action-btn-primary flex-1">
+              Descargar
+            </button>
+          </div>
+        </div>
+      
+        <div class="surface-panel p-4 flex flex-col justify-between gap-3.5">
+          <div class="space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-semibold text-[#0369a1]">Otros</span>
+              
+            </div>
+            <h4 onblur="updateDocField(6, 'title', this.textContent)" class="text-sm font-bold text-slate-900">Nuevo Documento</h4>
+            <p onblur="updateDocField(6, 'description', this.textContent)" class="text-xs text-slate-500"></p>
+            
+          </div>
+
+          
+
+          <div class="flex items-center gap-2 pt-1">
+            <button type="button" onclick="previewDocument(6)" class="action-btn-secondary flex-1">
+              Ver
+            </button>
+            <button type="button" onclick="downloadDocument(6)" class="action-btn-primary flex-1">
+              Descargar
+            </button>
+          </div>
+        </div>
+      
+        <div class="surface-panel p-4 flex flex-col justify-between gap-3.5">
+          <div class="space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-semibold text-[#0369a1]">Otros</span>
+              
+            </div>
+            <h4 onblur="updateDocField(7, 'title', this.textContent)" class="text-sm font-bold text-slate-900">Nuevo Documento</h4>
+            <p onblur="updateDocField(7, 'description', this.textContent)" class="text-xs text-slate-500"></p>
+            
+          </div>
+
+          
+
+          <div class="flex items-center gap-2 pt-1">
+            <button type="button" onclick="previewDocument(7)" class="action-btn-secondary flex-1">
+              Ver
+            </button>
+            <button type="button" onclick="downloadDocument(7)" class="action-btn-primary flex-1">
+              Descargar
+            </button>
+          </div>
+        </div>
+      
+        <div class="surface-panel p-4 flex flex-col justify-between gap-3.5">
+          <div class="space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-semibold text-[#0369a1]">Otros</span>
+              
+            </div>
+            <h4 onblur="updateDocField(8, 'title', this.textContent)" class="text-sm font-bold text-slate-900">Nuevo Documento</h4>
+            <p onblur="updateDocField(8, 'description', this.textContent)" class="text-xs text-slate-500"></p>
+            
+          </div>
+
+          
+
+          <div class="flex items-center gap-2 pt-1">
+            <button type="button" onclick="previewDocument(8)" class="action-btn-secondary flex-1">
+              Ver
+            </button>
+            <button type="button" onclick="downloadDocument(8)" class="action-btn-primary flex-1">
+              Descargar
+            </button>
+          </div>
+        </div>
+      
+        <div class="surface-panel p-4 flex flex-col justify-between gap-3.5">
+          <div class="space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-semibold text-[#0369a1]">Otros</span>
+              
+            </div>
+            <h4 onblur="updateDocField(9, 'title', this.textContent)" class="text-sm font-bold text-slate-900">Nuevo Documento</h4>
+            <p onblur="updateDocField(9, 'description', this.textContent)" class="text-xs text-slate-500"></p>
+            
+          </div>
+
+          
+
+          <div class="flex items-center gap-2 pt-1">
+            <button type="button" onclick="previewDocument(9)" class="action-btn-secondary flex-1">
+              Ver
+            </button>
+            <button type="button" onclick="downloadDocument(9)" class="action-btn-primary flex-1">
+              Descargar
+            </button>
+          </div>
+        </div>
+      
+        <div class="surface-panel p-4 flex flex-col justify-between gap-3.5">
+          <div class="space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-semibold text-[#0369a1]">Otros</span>
+              
+            </div>
+            <h4 onblur="updateDocField(10, 'title', this.textContent)" class="text-sm font-bold text-slate-900">Nuevo Documento</h4>
+            <p onblur="updateDocField(10, 'description', this.textContent)" class="text-xs text-slate-500"></p>
+            
+          </div>
+
+          
+
+          <div class="flex items-center gap-2 pt-1">
+            <button type="button" onclick="previewDocument(10)" class="action-btn-secondary flex-1">
+              Ver
+            </button>
+            <button type="button" onclick="downloadDocument(10)" class="action-btn-primary flex-1">
+              Descargar
+            </button>
+          </div>
+        </div>
+      </div>
+        </div>
+
+        <!-- Visor integrado -->
+        <div id="doc-preview-panel" class="surface-card p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 id="doc-preview-title" class="text-sm font-bold text-slate-900">Planes y Promociones — Lima</h3>
+            <button type="button" onclick="closeDocPreview()" class="action-btn-secondary">Cerrar</button>
+          </div>
+          <div id="doc-preview-body" class="surface-panel p-4 min-h-[260px] flex items-center justify-center"><iframe src="blob:null/7c07e8fc-69e6-4317-b44f-e91f39b23f4c" class="w-full h-[380px] rounded-xl border border-slate-200 bg-white"></iframe></div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- PESTAÑA 2: PLANTILLA                                                  -->
+      <!-- ===================================================================== -->
+      <section id="tab-plantilla" class="space-y-6 hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+          <!-- Ficha de Venta -->
+          <div class="surface-card p-5 sm:p-6 space-y-3.5">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="text-base font-bold text-slate-900">Ficha de Venta</h2>
+              <button type="button" onclick="copyTextValue('ficha-template-box', 'Ficha de venta copiada')" class="action-btn-primary">
+                Copiar ficha
+              </button>
+            </div>
+            <pre id="ficha-template-box" data-editable="true" class="surface-panel p-4 text-xs text-slate-800 font-mono whitespace-pre-wrap leading-relaxed" contenteditable="false">🔸FICHA WIN 
+🔸-FECHA DE GRABACION: 
+🔸-NOMBRES Y APELLIDOS: 
+🔸-DOCUMENTO DEL IDENTIDAD (DNI, RUC, CE): 
+🔸-SCORE:   
+🔸-DIRECCION DETALLADA (PISO, INTERIOR, NRO DPTO, ETC): 
+🔸-DEPTO/PROV/DIST: 
+🔸-NRO DE GRABACIÓN: 
+🔸-NRO DE CONTACTO: 
+🔸-TITULAR DE LINEA
+🔸-CORREO ELECTRONICO: 
+🔸-TIPO PLAN A CONTRATAR (MONO, DUO, TRIO): 
+🔸-PLAN CONTRATADO (DETALLADO):  
+🔸-PLAN PROMOCIONAL:
+🔸-SVA: 
+🔸-COORDENADAS:
+🔸-DISPONIBILIDAD:  
+🔸-INSTALACION:
+🔸-ASESOR: 
+🔸-NUMERO DE PREDICTIVO: 
+🔸-OPERADOR DE INTERNET:</pre>
+          </div>
+
+          <!-- Plantilla de Programación + Excel -->
+          <div class="space-y-6">
+            <div class="surface-card p-5 sm:p-6 space-y-3.5">
+              <div class="flex items-center justify-between gap-2">
+                <h2 class="text-base font-bold text-slate-900">Plantilla de Programación</h2>
+                <button type="button" onclick="copyTextValue('programacion-template-box', 'Plantilla de programación copiada')" class="action-btn-primary">
+                  Copiar programación
+                </button>
+              </div>
+              <pre id="programacion-template-box" data-editable="true" class="surface-panel p-4 text-xs text-slate-800 font-mono whitespace-pre-wrap leading-relaxed" contenteditable="false">*PLANTILLA DE PROGRAMACION*
+
+-NRO DE DOCUMENTO: 
+-NOMBRE COMPLETO: 
+-DISTRITO: 
+-COMENTARIO: 
+-FECHA: 
+-RANGO:</pre>
+            </div>
+
+            <div class="surface-card p-5 sm:p-6 space-y-3.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h2 class="text-base font-bold text-slate-900">Plantilla Excel para Asesores</h2>
+                  <p class="text-xs text-slate-500 mt-0.5">Descarga directa en formato compatible con Excel (.xls)</p>
+                </div>
+                <button type="button" onclick="downloadAdvisorExcel()" class="action-btn-accent">
+                  Descargar Excel
+                </button>
+              </div>
+              <div class="surface-panel p-3.5 text-xs text-slate-600 leading-relaxed">
+                Columnas incluidas: Fecha llamada, Ficha enviada, Consulta grabación (15 min), Grabó contrato, Consulta ingreso (30 min), Ingresó WIN, Consulta programación (30 min), Programado, Seguimiento, Instalación, Retención / Baja, 1er Pago y Observaciones.
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- PESTAÑA 3: VENDER Y CERRAR                                            -->
+      <!-- ===================================================================== -->
+      <section id="tab-vender" class="space-y-6 hidden">
+
+        <!-- Reproductor principal a la izquierda + lista lateral a la derecha -->
+        <div class="surface-card p-5 sm:p-6 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200">
+            <div>
+              <h2 class="text-base sm:text-lg font-bold text-slate-900">Proceso de Venta y Cierre</h2>
+              <p class="text-xs text-slate-500 mt-0.5">Llamada entrante: Apertura, Cualificación, Presentación, Propuesta y Cierre (Venta Limpia vs. BXA con WIN).</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <span id="course-progress-label" class="text-xs font-semibold text-slate-600">0/7 completadas</span>
+              <div class="w-32 h-2 bg-slate-200 rounded-full overflow-hidden">
+                <div id="course-progress-bar" class="h-full bg-[#0284c7] transition-all duration-300" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <div class="lg:col-span-8 space-y-3.5">
+              <div class="flex flex-wrap items-start justify-between gap-2">
+                <div>
+                  <div id="active-lesson-topic" class="text-[11px] font-bold uppercase tracking-wider text-[#0284c7]" contenteditable="false">Proceso de Venta</div>
+                  <div id="active-lesson-subtitle" class="text-xs font-medium text-slate-500" contenteditable="false">Llamada entrante • Venta limpia y BXA (con WIN)</div>
+                  <h3 id="active-lesson-title" class="text-base font-bold text-slate-900 mt-0.5" contenteditable="false">Clase 7</h3>
+                </div>
+                <button type="button" id="btn-toggle-lesson-done" onclick="toggleActiveLessonComplete()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition">Marcar completada</button>
+              </div>
+
+              <div id="active-video-stage"><div class="aspect-video rounded-xl bg-slate-900 flex flex-col items-center justify-center p-6 text-center text-xs text-slate-400">
+          <span class="font-semibold text-slate-200">Clase 7</span>
+          <span class="text-[11px] mt-1">Usa "Editar página" para subir un video o pegar su enlace.</span>
+        </div></div>
+
+              <div id="active-lesson-controls" class="flex-wrap items-center gap-2 pt-1 hidden">
+                <label class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-300 text-xs font-semibold text-slate-700 cursor-pointer">
+                  Subir video
+                  <input type="file" accept="video/*" class="hidden" onchange="handleActiveLessonVideoFile(event)">
+                </label>
+                <input id="active-lesson-url-input" type="text" onchange="updateActiveLessonUrl(this.value)" placeholder="Enlace de video (YouTube / Drive / MP4)" class="flex-1 min-w-[200px] bg-white border border-slate-300 rounded-lg px-3 py-1.5 text-xs">
+              </div>
+            </div>
+
+            <div class="lg:col-span-4 surface-panel p-3.5 space-y-2">
+              <div class="text-xs font-bold text-slate-700 px-1 pb-2 border-b border-slate-200">
+                Proceso de Venta
+              </div>
+              <div id="course-sidebar-list" class="space-y-1.5 max-h-[420px] overflow-y-auto pr-0.5">
+          <button type="button" onclick="selectCourseLesson(0)" class="w-full text-left px-3 py-2.5 rounded-lg border transition flex items-center justify-between gap-2 bg-white hover:bg-slate-100 text-slate-800 border-slate-200">
+            <div class="min-w-0">
+              <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Proceso de Venta</div>
+              <div class="text-xs font-bold truncate">Apertura</div>
+            </div>
+            <span class="shrink-0 text-[11px] font-bold text-slate-400">
+              
+            </span>
+          </button>
+        
+          <button type="button" onclick="selectCourseLesson(1)" class="w-full text-left px-3 py-2.5 rounded-lg border transition flex items-center justify-between gap-2 bg-white hover:bg-slate-100 text-slate-800 border-slate-200">
+            <div class="min-w-0">
+              <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Proceso de Venta</div>
+              <div class="text-xs font-bold truncate">Cualificación</div>
+            </div>
+            <span class="shrink-0 text-[11px] font-bold text-slate-400">
+              
+            </span>
+          </button>
+        
+          <button type="button" onclick="selectCourseLesson(2)" class="w-full text-left px-3 py-2.5 rounded-lg border transition flex items-center justify-between gap-2 bg-white hover:bg-slate-100 text-slate-800 border-slate-200">
+            <div class="min-w-0">
+              <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Proceso de Venta</div>
+              <div class="text-xs font-bold truncate">Presentación</div>
+            </div>
+            <span class="shrink-0 text-[11px] font-bold text-slate-400">
+              
+            </span>
+          </button>
+        
+          <button type="button" onclick="selectCourseLesson(3)" class="w-full text-left px-3 py-2.5 rounded-lg border transition flex items-center justify-between gap-2 bg-white hover:bg-slate-100 text-slate-800 border-slate-200">
+            <div class="min-w-0">
+              <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Proceso de Venta</div>
+              <div class="text-xs font-bold truncate">Propuesta</div>
+            </div>
+            <span class="shrink-0 text-[11px] font-bold text-slate-400">
+              
+            </span>
+          </button>
+        
+          <button type="button" onclick="selectCourseLesson(4)" class="w-full text-left px-3 py-2.5 rounded-lg border transition flex items-center justify-between gap-2 bg-white hover:bg-slate-100 text-slate-800 border-slate-200">
+            <div class="min-w-0">
+              <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Proceso de Venta</div>
+              <div class="text-xs font-bold truncate">Cierre</div>
+            </div>
+            <span class="shrink-0 text-[11px] font-bold text-slate-400">
+              
+            </span>
+          </button>
+        
+          <button type="button" onclick="selectCourseLesson(5)" class="w-full text-left px-3 py-2.5 rounded-lg border transition flex items-center justify-between gap-2 bg-white hover:bg-slate-100 text-slate-800 border-slate-200">
+            <div class="min-w-0">
+              <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Proceso de Venta</div>
+              <div class="text-xs font-bold truncate">Clase 6</div>
+            </div>
+            <span class="shrink-0 text-[11px] font-bold text-slate-400">
+              
+            </span>
+          </button>
+        
+          <button type="button" onclick="selectCourseLesson(6)" class="w-full text-left px-3 py-2.5 rounded-lg border transition flex items-center justify-between gap-2 bg-[#0f294a] text-white border-[#0f294a]">
+            <div class="min-w-0">
+              <div class="text-[10px] font-semibold uppercase tracking-wider text-sky-300">Proceso de Venta</div>
+              <div class="text-xs font-bold truncate">Clase 7</div>
+            </div>
+            <span class="shrink-0 text-[11px] font-bold text-slate-300">
+              
+            </span>
+          </button>
+        </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Documento editable / subible / descargable -->
+        <div class="surface-card p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200">
+            <div>
+              <h3 class="text-base font-bold text-slate-900">Documento del Equipo</h3>
+              <p class="text-xs text-slate-500 mt-0.5">Escribe, sube cualquier formato de documento o descarga para compartir con todos.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <label class="action-btn-secondary cursor-pointer">
+                Subir documento
+                <input id="sales-doc-upload" type="file" class="hidden" onchange="handleSalesDocUpload(event)">
+              </label>
+              <button type="button" onclick="downloadSalesDoc()" class="action-btn-primary">
+                Descargar documento
+              </button>
+            </div>
+          </div>
+
+          <div class="text-xs text-slate-500 flex flex-wrap items-center justify-between gap-2">
+            <span>Archivo: <strong id="sales-doc-filename" class="text-slate-800">Documento_Equipo.txt</strong></span>
+            <span id="sales-doc-attached-badge" class="hidden px-2.5 py-0.5 rounded-full bg-sky-50 text-sky-800 border border-sky-200 font-semibold"></span>
+          </div>
+
+          <div id="sales-doc-editor" data-editable="true" class="surface-panel p-4 text-xs sm:text-sm text-slate-800 whitespace-pre-wrap leading-relaxed min-h-[160px]" contenteditable="false"></div>
+        </div>
+
+        <!-- Los 2 embudos en formato compacto y descargable como imagen -->
+        <div class="surface-card p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-base font-bold text-slate-900">Embudos de Solicitud y Trabajo del Asesor</h3>
+              <p class="text-xs text-slate-500 mt-0.5">Formato compacto listo para consultar o descargar como imagen.</p>
+            </div>
+            <button type="button" onclick="downloadFunnelsPng()" class="action-btn-secondary">
+              Descargar imagen (PNG)
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div class="surface-panel p-4 space-y-2.5">
+              <div class="text-xs font-bold uppercase tracking-wider text-[#0f294a] pb-2 border-b border-slate-200">
+                Embudo de una Solicitud
+              </div>
+              <ol class="space-y-1.5 text-xs text-slate-700 font-medium list-decimal list-inside leading-relaxed">
+                <li>Cae llamada</li>
+                <li>Asesor hace venta</li>
+                <li>Cliente graba contrato</li>
+                <li>Se ingresa venta al sistema de WIN</li>
+                <li>Se programa</li>
+                <li>Seguimiento</li>
+                <li>Se instala</li>
+                <li>Se da de baja y retención</li>
+                <li>Paga 1er recibo</li>
+              </ol>
+            </div>
+
+            <div class="surface-panel p-4 space-y-2.5">
+              <div class="text-xs font-bold uppercase tracking-wider text-[#0284c7] pb-2 border-b border-slate-200">
+                Embudo de Trabajo del Asesor por Venta
+              </div>
+              <ol class="space-y-1.5 text-xs text-slate-700 font-medium list-decimal list-inside leading-relaxed">
+                <li>Cae llamada</li>
+                <li>Asesor hace venta</li>
+                <li>Asesor envía ficha de venta</li>
+                <li>Asesor pregunta si ya grabó contrato <span class="font-semibold text-slate-900">(1era consulta: 15 min después de venta enviada al grupo)</span></li>
+                <li>Asesor confirma se ingresó venta <span class="font-semibold text-slate-900">(1era consulta: 30 min después de venta grabada)</span></li>
+                <li>Asesor confirma se programó venta <span class="font-semibold text-slate-900">(1era consulta: 30 min después de venta ingresada)</span></li>
+                <li>Asesor hace seguimiento a venta</li>
+                <li>Se instala venta</li>
+                <li>Asesor pregunta si ya se hizo retención y baja al cliente</li>
+                <li>Asesor confirma cliente hizo 1er pago</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    // =========================================================================
+    // DATOS EDITABLES DEL PORTAL
+    // =========================================================================
+    const portalData = {
+      activeLessonIndex: 0,
+      courseLessons: [
+        {
+          id: 'les-1',
+          topic: 'Proceso de Venta',
+          subtitle: 'Llamada entrante • Venta limpia y BXA (con WIN)',
+          title: 'Apertura',
+          videoUrl: '',
+          completed: false
+        },
+        {
+          id: 'les-2',
+          topic: 'Proceso de Venta',
+          subtitle: 'Llamada entrante • Venta limpia y BXA (con WIN)',
+          title: 'Cualificación',
+          videoUrl: '',
+          completed: false
+        },
+        {
+          id: 'les-3',
+          topic: 'Proceso de Venta',
+          subtitle: 'Llamada entrante • Venta limpia y BXA (con WIN)',
+          title: 'Presentación',
+          videoUrl: '',
+          completed: false
+        },
+        {
+          id: 'les-4',
+          topic: 'Proceso de Venta',
+          subtitle: 'Llamada entrante • Venta limpia y BXA (con WIN)',
+          title: 'Propuesta',
+          videoUrl: '',
+          completed: false
+        },
+        {
+          id: 'les-5',
+          topic: 'Proceso de Venta',
+          subtitle: 'Llamada entrante • Venta limpia y BXA (con WIN)',
+          title: 'Cierre',
+          videoUrl: '',
+          completed: false
+        }
+      ],
+      salesDoc: {
+        fileName: 'Documento_Equipo.txt',
+        content: '',
+        attachedUrl: '',
+        attachedName: ''
+      },
+      documents: [
+        {
+          id: 'doc-1',
+          category: 'Planes',
+          title: 'Planes y Promociones — Lima',
+          description: 'Tarifas y promociones vigentes para Lima.',
+          url: '',
+          noteText: ''
+        },
+        {
+          id: 'doc-2',
+          category: 'Planes',
+          title: 'Planes y Promociones — Provincia',
+          description: 'Tarifas y promociones vigentes para Provincia.',
+          url: '',
+          noteText: ''
+        },
+        {
+          id: 'doc-3',
+          category: 'Planes',
+          title: 'Planes Gamer',
+          description: 'Planes orientados a gaming.',
+          url: '',
+          noteText: ''
+        },
+        {
+          id: 'doc-4',
+          category: 'Parrillas',
+          title: 'Parrilla WIN TV Premium',
+          description: 'Canales incluidos en WIN TV Premium.',
+          url: '',
+          noteText: ''
+        },
+        {
+          id: 'doc-5',
+          category: 'Parrillas',
+          title: 'Parrilla WIN TV Liga 1 Max Premium',
+          description: 'Canales incluidos en WIN TV Liga 1 Max Premium.',
+          url: '',
+          noteText: ''
+        },
+        {
+          id: 'doc-6',
+          category: 'Parrillas',
+          title: 'Parrilla DGO Hogar',
+          description: 'Canales de DGO Hogar.',
+          url: '',
+          noteText: ''
+        },
+        {
+          id: 'doc-7',
+          category: 'Parrillas',
+          title: 'Parrilla DGO Full',
+          description: 'Canales de DGO Full.',
+          url: '',
+          noteText: ''
+        },
+        {
+          id: 'doc-8',
+          category: 'Otros',
+          title: 'Notas, Imágenes y Videos Adicionales',
+          description: 'Material adicional del equipo.',
+          url: '',
+          noteText: ''
+        }
+      ],
+      activeDocFilter: 'Todos',
+      isEditing: false
+    };
+
+    window.addEventListener('DOMContentLoaded', () => {
+      if (window.__SAVED_PORTAL_DATA__) {
+        Object.assign(portalData, window.__SAVED_PORTAL_DATA__);
+      }
+      document.getElementById('sales-doc-editor').textContent = portalData.salesDoc.content || '';
+      document.getElementById('sales-doc-filename').textContent = portalData.salesDoc.fileName || 'Documento_Equipo.txt';
+      renderSalesDocBadge();
+      renderCoursePlayer();
+      renderDocuments();
+    });
+
+    function showToast(msg) {
+      const area = document.getElementById('toast-area');
+      const div = document.createElement('div');
+      div.className = 'pointer-events-auto bg-[#0f294a] text-white text-xs font-medium px-4 py-2.5 rounded-xl shadow-lg transition-opacity duration-300';
+      div.textContent = msg;
+      area.appendChild(div);
+      setTimeout(() => {
+        div.style.opacity = '0';
+        setTimeout(() => div.remove(), 300);
+      }, 2600);
+    }
+
+    // =========================================================================
+    // NAVEGACIÓN ENTRE LAS 3 PESTAÑAS
+    // =========================================================================
+    function selectTab(tabName) {
+      ['documentos', 'plantilla', 'vender'].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.add('hidden');
+        const btn = document.getElementById(`tab-btn-${t}`);
+        btn.className = 'nav-tab-btn nav-tab-idle whitespace-nowrap';
+      });
+      document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+      const activeBtn = document.getElementById(`tab-btn-${tabName}`);
+      activeBtn.className = 'nav-tab-btn nav-tab-active whitespace-nowrap';
+    }
+
+    // =========================================================================
+    // EDICIÓN DIRECTA Y GUARDADO
+    // =========================================================================
+    function toggleEditMode() {
+      portalData.isEditing = !portalData.isEditing;
+      const btn = document.getElementById('btn-edit-mode');
+      const toolbar = document.getElementById('edit-toolbar');
+
+      document.querySelectorAll('[data-editable="true"]').forEach(el => {
+        el.contentEditable = portalData.isEditing ? 'true' : 'false';
+        if (portalData.isEditing) {
+          el.classList.add('ring-2', 'ring-[#0284c7]/40', 'bg-white');
+        } else {
+          el.classList.remove('ring-2', 'ring-[#0284c7]/40', 'bg-white');
+        }
+      });
+
+      if (portalData.isEditing) {
+        btn.textContent = 'Listo';
+        btn.className = 'action-btn-accent';
+        toolbar.classList.remove('hidden');
+        showToast('Edición activada.');
+      } else {
+        const docEditor = document.getElementById('sales-doc-editor');
+        if (docEditor) {
+          portalData.salesDoc.content = docEditor.textContent;
+        }
+        btn.textContent = 'Editar página';
+        btn.className = 'action-btn-secondary';
+        toolbar.classList.add('hidden');
+        showToast('Cambios aplicados.');
+      }
+
+      renderCoursePlayer();
+      renderDocuments();
+    }
+
+    function exportPortalHtml() {
+      const docEditor = document.getElementById('sales-doc-editor');
+      if (docEditor) {
+        portalData.salesDoc.content = docEditor.textContent;
+      }
+
+      const wasEditing = portalData.isEditing;
+      if (wasEditing) toggleEditMode();
+
+      const serialized = JSON.stringify(portalData);
+      const clone = document.documentElement.cloneNode(true);
+      const scriptTag = clone.querySelector('#portal-state-seed');
+      if (scriptTag) {
+        scriptTag.textContent = `window.__SAVED_PORTAL_DATA__ = ${serialized};`;
+      }
+
+      const html = '<!DOCTYPE html>\n' + clone.outerHTML;
+      const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Portal_Ventas_JM_Telecom.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Archivo descargado.');
+    }
+
+    // =========================================================================
+    // PESTAÑA 3: CURSO (REPRODUCTOR + LISTA LATERAL) Y DOCUMENTO DEL EQUIPO
+    // =========================================================================
+    function buildVideoPlayerHtml(lesson) {
+      const url = (lesson.videoUrl || '').trim();
+      if (!url) {
+        return `<div class="aspect-video rounded-xl bg-slate-900 flex flex-col items-center justify-center p-6 text-center text-xs text-slate-400">
+          <span class="font-semibold text-slate-200">${lesson.title}</span>
+          <span class="text-[11px] mt-1">Usa "Editar página" para subir un video o pegar su enlace.</span>
+        </div>`;
+      }
+
+      const ytMatch = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([A-Za-z0-9_-]{6,})/);
+      if (ytMatch) {
+        return `<div class="aspect-video rounded-xl overflow-hidden bg-black border border-slate-200">
+          <iframe class="w-full h-full" src="https://www.youtube.com/embed/${ytMatch[1]}" allowfullscreen loading="lazy"></iframe>
+        </div>`;
+      }
+
+      const driveMatch = url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+      if (driveMatch) {
+        return `<div class="aspect-video rounded-xl overflow-hidden bg-black border border-slate-200">
+          <iframe class="w-full h-full" src="https://drive.google.com/file/d/${driveMatch[1]}/preview" allow="autoplay" loading="lazy"></iframe>
+        </div>`;
+      }
+
+      return `<div class="aspect-video rounded-xl overflow-hidden bg-black border border-slate-200">
+        <video src="${url}" controls class="w-full h-full"></video>
+      </div>`;
+    }
+
+    function renderCoursePlayer() {
+      const lessons = portalData.courseLessons;
+      if (!lessons.length) return;
+
+      if (portalData.activeLessonIndex >= lessons.length) {
+        portalData.activeLessonIndex = 0;
+      }
+      const active = lessons[portalData.activeLessonIndex];
+      const ed = portalData.isEditing;
+
+      const doneCount = lessons.filter(l => l.completed).length;
+      const pct = Math.round((doneCount / lessons.length) * 100);
+      document.getElementById('course-progress-label').textContent = `${doneCount}/${lessons.length} completadas`;
+      document.getElementById('course-progress-bar').style.width = `${pct}%`;
+
+      const topicEl = document.getElementById('active-lesson-topic');
+      const subEl = document.getElementById('active-lesson-subtitle');
+      const titleEl = document.getElementById('active-lesson-title');
+
+      topicEl.textContent = active.topic;
+      subEl.textContent = active.subtitle;
+      titleEl.textContent = active.title;
+
+      topicEl.contentEditable = ed ? 'true' : 'false';
+      subEl.contentEditable = ed ? 'true' : 'false';
+      titleEl.contentEditable = ed ? 'true' : 'false';
+
+      topicEl.onblur = () => { active.topic = topicEl.textContent.trim(); renderCourseSidebar(); };
+      subEl.onblur = () => { active.subtitle = subEl.textContent.trim(); };
+      titleEl.onblur = () => { active.title = titleEl.textContent.trim(); renderCourseSidebar(); };
+
+      const doneBtn = document.getElementById('btn-toggle-lesson-done');
+      doneBtn.textContent = active.completed ? 'Completada' : 'Marcar completada';
+      doneBtn.className = active.completed
+        ? 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0f294a] text-white transition'
+        : 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition';
+
+      document.getElementById('active-video-stage').innerHTML = buildVideoPlayerHtml(active);
+
+      const ctrlBox = document.getElementById('active-lesson-controls');
+      if (ed) {
+        ctrlBox.classList.remove('hidden');
+        ctrlBox.classList.add('flex');
+        document.getElementById('active-lesson-url-input').value = active.videoUrl || '';
+      } else {
+        ctrlBox.classList.add('hidden');
+        ctrlBox.classList.remove('flex');
+      }
+
+      renderCourseSidebar();
+    }
+
+    function renderCourseSidebar() {
+      const sidebar = document.getElementById('course-sidebar-list');
+      sidebar.innerHTML = portalData.courseLessons.map((les, idx) => {
+        const isSelected = idx === portalData.activeLessonIndex;
+        return `
+          <button type="button" onclick="selectCourseLesson(${idx})" class="w-full text-left px-3 py-2.5 rounded-lg border transition flex items-center justify-between gap-2 ${
+            isSelected
+              ? 'bg-[#0f294a] text-white border-[#0f294a]'
+              : 'bg-white hover:bg-slate-100 text-slate-800 border-slate-200'
+          }">
+            <div class="min-w-0">
+              <div class="text-[10px] font-semibold uppercase tracking-wider ${isSelected ? 'text-sky-300' : 'text-slate-400'}">${les.topic}</div>
+              <div class="text-xs font-bold truncate">${les.title}</div>
+            </div>
+            <span class="shrink-0 text-[11px] font-bold ${les.completed ? 'text-sky-500' : (isSelected ? 'text-slate-300' : 'text-slate-400')}">
+              ${les.completed ? 'Listo' : ''}
+            </span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectCourseLesson(idx) {
+      portalData.activeLessonIndex = idx;
+      renderCoursePlayer();
+    }
+
+    function toggleActiveLessonComplete() {
+      const active = portalData.courseLessons[portalData.activeLessonIndex];
+      if (!active) return;
+      active.completed = !active.completed;
+      renderCoursePlayer();
+    }
+
+    function updateActiveLessonUrl(val) {
+      const active = portalData.courseLessons[portalData.activeLessonIndex];
+      if (!active) return;
+      active.videoUrl = (val || '').trim();
+      renderCoursePlayer();
+    }
+
+    function handleActiveLessonVideoFile(event) {
+      const file = event.target.files?.[0];
+      const active = portalData.courseLessons[portalData.activeLessonIndex];
+      if (!file || !active) return;
+      active.videoUrl = URL.createObjectURL(file);
+      renderCoursePlayer();
+      showToast(`Video "${file.name}" cargado.`);
+    }
+
+    function addCourseLesson() {
+      portalData.courseLessons.push({
+        id: 'les-' + Date.now(),
+        topic: 'Proceso de Venta',
+        subtitle: 'Llamada entrante • Venta limpia y BXA (con WIN)',
+        title: `Clase ${portalData.courseLessons.length + 1}`,
+        videoUrl: '',
+        completed: false
+      });
+      portalData.activeLessonIndex = portalData.courseLessons.length - 1;
+      if (!portalData.isEditing) toggleEditMode();
+      else renderCoursePlayer();
+    }
+
+    function handleSalesDocUpload(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      portalData.salesDoc.fileName = file.name;
+      portalData.salesDoc.attachedName = file.name;
+      portalData.salesDoc.attachedUrl = URL.createObjectURL(file);
+      document.getElementById('sales-doc-filename').textContent = file.name;
+      renderSalesDocBadge();
+
+      if (/\.(txt|md|csv|json|html)$/i.test(file.name)) {
+        const reader = new FileReader();
+        reader.onload = () => {
+          portalData.salesDoc.content = String(reader.result || '');
+          document.getElementById('sales-doc-editor').textContent = portalData.salesDoc.content;
+        };
+        reader.readAsText(file);
+      }
+      showToast(`"${file.name}" subido.`);
+    }
+
+    function renderSalesDocBadge() {
+      const badge = document.getElementById('sales-doc-attached-badge');
+      if (portalData.salesDoc.attachedName) {
+        badge.textContent = portalData.salesDoc.attachedName;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
+    function downloadSalesDoc() {
+      const editor = document.getElementById('sales-doc-editor');
+      const currentText = editor ? editor.textContent : portalData.salesDoc.content;
+      portalData.salesDoc.content = currentText;
+
+      if (portalData.salesDoc.attachedUrl) {
+        const a = document.createElement('a');
+        a.href = portalData.salesDoc.attachedUrl;
+        a.download = portalData.salesDoc.attachedName || portalData.salesDoc.fileName;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        showToast('Descargando documento...');
+        return;
+      }
+
+      const blob = new Blob([currentText || ''], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = portalData.salesDoc.fileName || 'Documento_Equipo.txt';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Documento descargado.');
+    }
+
+    // =========================================================================
+    // PESTAÑA 1: DOCUMENTOS (VER Y DESCARGAR EN UN CLIC)
+    // =========================================================================
+    function setDocFilter(cat) {
+      portalData.activeDocFilter = cat;
+      document.querySelectorAll('.doc-filter-bar button, #doc-filter-bar button').forEach(btn => {
+        const isMatch = btn.textContent.trim() === cat || (cat === 'Otros' && btn.textContent.includes('Notas'));
+        btn.className = isMatch ? 'doc-filter-btn-active' : 'doc-filter-btn';
+      });
+      renderDocuments();
+    }
+
+    function renderDocuments() {
+      const grid = document.getElementById('documents-grid');
+      const ed = portalData.isEditing;
+      const cat = portalData.activeDocFilter;
+
+      const items = portalData.documents
+        .map((doc, idx) => ({ doc, idx }))
+        .filter(({ doc }) => cat === 'Todos' || doc.category === cat);
+
+      grid.innerHTML = items.map(({ doc, idx }) => `
+        <div class="surface-panel p-4 flex flex-col justify-between gap-3.5">
+          <div class="space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-semibold text-[#0369a1]">${doc.category}</span>
+              ${ed ? `<button type="button" onclick="removeDocument(${idx})" class="text-[11px] text-red-600 hover:underline font-semibold">Quitar</button>` : ''}
+            </div>
+            <h4 ${ed ? 'contenteditable="true"' : ''} onblur="updateDocField(${idx}, 'title', this.textContent)" class="text-sm font-bold text-slate-900">${doc.title}</h4>
+            <p ${ed ? 'contenteditable="true"' : ''} onblur="updateDocField(${idx}, 'description', this.textContent)" class="text-xs text-slate-500">${doc.description}</p>
+            ${(doc.noteText || ed) ? `<p ${ed ? 'contenteditable="true"' : ''} onblur="updateDocField(${idx}, 'noteText', this.textContent)" class="text-xs text-slate-700 pt-1">${doc.noteText || ''}</p>` : ''}
+          </div>
+
+          ${ed ? `
+            <div class="space-y-2 pt-2 border-t border-slate-200">
+              <input type="text" value="${doc.url || ''}" onchange="updateDocField(${idx}, 'url', this.value)" placeholder="Enlace del archivo (Drive / PDF / Imagen / Video)" class="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs" />
+              <label class="action-btn-secondary cursor-pointer" style="display:inline-block;padding:4px 10px;font-size:11px;">
+                Subir archivo
+                <input type="file" class="hidden" onchange="handleLocalDocFile(${idx}, event)" />
+              </label>
+            </div>
+          ` : ''}
+
+          <div class="flex items-center gap-2 pt-1">
+            <button type="button" onclick="previewDocument(${idx})" class="action-btn-secondary flex-1">
+              Ver
+            </button>
+            <button type="button" onclick="downloadDocument(${idx})" class="action-btn-primary flex-1">
+              Descargar
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function updateDocField(idx, field, val) {
+      if (portalData.documents[idx]) {
+        portalData.documents[idx][field] = (val || '').trim();
+      }
+    }
+
+    function handleLocalDocFile(idx, event) {
+      const file = event.target.files?.[0];
+      if (!file || !portalData.documents[idx]) return;
+      portalData.documents[idx].url = URL.createObjectURL(file);
+      portalData.documents[idx].noteText = file.name;
+      renderDocuments();
+      showToast(`"${file.name}" cargado.`);
+    }
+
+    function addDocumentItem() {
+      portalData.documents.push({
+        id: 'doc-' + Date.now(),
+        category: 'Otros',
+        title: 'Nuevo Documento',
+        description: '',
+        url: '',
+        noteText: ''
+      });
+      if (!portalData.isEditing) toggleEditMode();
+      else renderDocuments();
+    }
+
+    function removeDocument(idx) {
+      portalData.documents.splice(idx, 1);
+      renderDocuments();
+    }
+
+    function previewDocument(idx) {
+      const doc = portalData.documents[idx];
+      if (!doc) return;
+      const panel = document.getElementById('doc-preview-panel');
+      const titleEl = document.getElementById('doc-preview-title');
+      const bodyEl = document.getElementById('doc-preview-body');
+
+      titleEl.textContent = doc.title;
+      panel.classList.remove('hidden');
+
+      const rawUrl = (doc.url || '').trim();
+      if (!rawUrl) {
+        bodyEl.innerHTML = `<div class="text-center space-y-1 text-xs text-slate-500 max-w-md">
+          <p class="font-semibold text-slate-700">${doc.title}</p>
+          <p>${doc.noteText || 'Aún no se ha cargado un archivo o enlace para este elemento.'}</p>
+        </div>`;
+        panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        return;
+      }
+
+      if (/\.(png|jpg|jpeg|webp|gif)(\?|$)/i.test(rawUrl)) {
+        bodyEl.innerHTML = `<img src="${rawUrl}" alt="${doc.title}" class="max-h-[420px] rounded-xl object-contain" />`;
+      } else if (/\.(mp4|webm|ogg)(\?|$)/i.test(rawUrl)) {
+        bodyEl.innerHTML = `<video src="${rawUrl}" controls class="w-full max-h-[420px] rounded-xl bg-black"></video>`;
+      } else {
+        const driveMatch = rawUrl.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+        const embedUrl = driveMatch ? `https://drive.google.com/file/d/${driveMatch[1]}/preview` : rawUrl;
+        bodyEl.innerHTML = `<iframe src="${embedUrl}" class="w-full h-[380px] rounded-xl border border-slate-200 bg-white"></iframe>`;
+      }
+      panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function closeDocPreview() {
+      document.getElementById('doc-preview-panel').classList.add('hidden');
+    }
+
+    function downloadDocument(idx) {
+      const doc = portalData.documents[idx];
+      if (!doc) return;
+      const url = (doc.url || '').trim();
+      if (url) {
+        const driveMatch = url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+        const dlUrl = driveMatch ? `https://drive.google.com/uc?export=download&id=${driveMatch[1]}` : url;
+        const a = document.createElement('a');
+        a.href = dlUrl;
+        a.download = doc.title;
+        a.target = '_blank';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        showToast(`Descargando "${doc.title}"...`);
+      } else {
+        const blob = new Blob([`${doc.title}\n${doc.noteText || ''}`], { type: 'text/plain;charset=utf-8' });
+        const blobUrl = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = blobUrl;
+        a.download = `${doc.title.replace(/\s+/g, '_')}.txt`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(blobUrl);
+        showToast('Descargado.');
+      }
+    }
+
+    // =========================================================================
+    // PESTAÑA 2: COPIAR PLANTILLAS Y DESCARGAR EXCEL PARA ASESORES
+    // =========================================================================
+    function copyTextValue(elId, msg) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      const ta = document.createElement('textarea');
+      ta.value = el.textContent;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast(msg);
+    }
+
+    function downloadAdvisorExcel() {
+      const headers = [
+        'Fecha Llamada',
+        'Ficha Enviada',
+        'Consulta Grabacion (15 min)',
+        'Grabo Contrato',
+        'Consulta Ingreso (30 min)',
+        'Ingreso WIN',
+        'Consulta Programacion (30 min)',
+        'Programado',
+        'Seguimiento',
+        'Instalacion',
+        'Retencion / Baja',
+        '1er Pago',
+        'Observaciones'
+      ];
+
+      const esc = (v) => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      const headerRow = `<Row>${headers.map(c => `<Cell><Data ss:Type="String">${esc(c)}</Data></Cell>`).join('')}</Row>`;
+
+      const xls = `<?xml version="1.0"?>
+<?mso-application progid="Excel.Sheet"?>
+<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">
+ <Worksheet ss:Name="Seguimiento Asesor">
+  <Table>
+   ${headerRow}
+  </Table>
+ </Worksheet>
+</Workbook>`;
+
+      const blob = new Blob([xls], { type: 'application/vnd.ms-excel;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Plantilla_Asesores_JM_Telecom.xls';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Plantilla Excel descargada.');
+    }
+
+    // =========================================================================
+    // DESCARGA DE LOS 2 EMBUDOS COMO IMAGEN PNG
+    // =========================================================================
+    function downloadFunnelsPng() {
+      const canvas = document.createElement('canvas');
+      canvas.width = 1120;
+      canvas.height = 540;
+      const ctx = canvas.getContext('2d');
+
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillStyle = '#0f294a';
+      ctx.font = 'bold 19px Inter, sans-serif';
+      ctx.fillText('J&M TELECOM — Embudos de Solicitud y Trabajo del Asesor', 32, 40);
+
+      ctx.fillStyle = '#f8fafc';
+      ctx.fillRect(32, 64, 480, 444);
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.lineWidth = 1.2;
+      ctx.strokeRect(32, 64, 480, 444);
+
+      ctx.fillStyle = '#0f294a';
+      ctx.font = 'bold 14px Inter, sans-serif';
+      ctx.fillText('EMBUDO DE UNA SOLICITUD', 52, 94);
+
+      const generalSteps = [
+        '1. Cae llamada',
+        '2. Asesor hace venta',
+        '3. Cliente graba contrato',
+        '4. Se ingresa venta al sistema de WIN',
+        '5. Se programa',
+        '6. Seguimiento',
+        '7. Se instala',
+        '8. Se da de baja y retención',
+        '9. Paga 1er recibo'
+      ];
+
+      ctx.fillStyle = '#1e293b';
+      ctx.font = '13.5px Inter, sans-serif';
+      generalSteps.forEach((step, i) => {
+        ctx.fillText(step, 52, 128 + i * 38);
+      });
+
+      ctx.fillStyle = '#f8fafc';
+      ctx.fillRect(532, 64, 556, 444);
+      ctx.strokeRect(532, 64, 556, 444);
+
+      ctx.fillStyle = '#0369a1';
+      ctx.font = 'bold 14px Inter, sans-serif';
+      ctx.fillText('EMBUDO DE TRABAJO DEL ASESOR POR VENTA', 552, 94);
+
+      const advisorSteps = [
+        '1. Cae llamada',
+        '2. Asesor hace venta',
+        '3. Asesor envía ficha de venta',
+        '4. Pregunta si grabó contrato (15 min tras enviar al grupo)',
+        '5. Confirma ingreso venta (30 min tras grabar)',
+        '6. Confirma programación venta (30 min tras ingresar)',
+        '7. Asesor hace seguimiento a venta',
+        '8. Se instala venta',
+        '9. Pregunta si ya se hizo retención y baja al cliente',
+        '10. Confirma cliente hizo 1er pago'
+      ];
+
+      ctx.fillStyle = '#1e293b';
+      ctx.font = '13px Inter, sans-serif';
+      advisorSteps.forEach((step, i) => {
+        ctx.fillText(step, 552, 126 + i * 35);
+      });
+
+      const link = document.createElement('a');
+      link.download = 'Embudos_JM_Telecom.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      showToast('Imagen PNG descargada.');
+    }
+  </script>
+  <script id="portal-state-seed">window.__SAVED_PORTAL_DATA__ = {"activeLessonIndex":6,"courseLessons":[{"id":"les-1","topic":"Proceso de Venta","subtitle":"Llamada entrante • Venta limpia y BXA (con WIN)","title":"Apertura","videoUrl":"","completed":false},{"id":"les-2","topic":"Proceso de Venta","subtitle":"Llamada entrante • Venta limpia y BXA (con WIN)","title":"Cualificación","videoUrl":"","completed":false},{"id":"les-3","topic":"Proceso de Venta","subtitle":"Llamada entrante • Venta limpia y BXA (con WIN)","title":"Presentación","videoUrl":"","completed":false},{"id":"les-4","topic":"Proceso de Venta","subtitle":"Llamada entrante • Venta limpia y BXA (con WIN)","title":"Propuesta","videoUrl":"","completed":false},{"id":"les-5","topic":"Proceso de Venta","subtitle":"Llamada entrante • Venta limpia y BXA (con WIN)","title":"Cierre","videoUrl":"","completed":false},{"id":"les-1796000658834","topic":"Proceso de Venta","subtitle":"Llamada entrante • Venta limpia y BXA (con WIN)","title":"Clase 6","videoUrl":"","completed":false},{"id":"les-1796000659999","topic":"Proceso de Venta","subtitle":"Llamada entrante • Venta limpia y BXA (con WIN)","title":"Clase 7","videoUrl":"","completed":false}],"salesDoc":{"fileName":"Documento_Equipo.txt","content":"","attachedUrl":"","attachedName":""},"documents":[{"id":"doc-1","category":"Planes","title":"Planes y Promociones — Lima","description":"Tarifas y promociones vigentes para Lima.","url":"blob:null/7c07e8fc-69e6-4317-b44f-e91f39b23f4c","noteText":"HV AGOSTO_Lima.pdf"},{"id":"doc-2","category":"Planes","title":"Planes y Promociones — Provincia","description":"Tarifas y promociones vigentes para Provincia.","url":"blob:null/7c5a2cd8-875f-439e-881b-6f705b06211a","noteText":"HV AGOSTO_Provincias.pdf"},{"id":"doc-3","category":"Planes","title":"Planes Gamer","description":"Planes orientados a gaming.","url":"blob:null/98c960bc-8316-4379-8fa3-389c9f749fab","noteText":"HV AGOSTO_PLANES GAMER WIN.pdf"},{"id":"doc-4","category":"Parrillas","title":"Parrilla WIN TV Premium / LIGA 1 MAX PREMIUM","description":"Canales incluidos en WIN TV Premium.","url":"blob:null/89e61778-05a7-4da2-973a-a4bee4139538","noteText":"CANALES WIN .pdf"},{"id":"doc-6","category":"Parrillas","title":"Parrilla DGO HOGAR","description":"Canales de DGO Hogar.","url":"blob:null/a37f9a1d-5ee9-411d-95f2-949cf5e3e70a","noteText":"channel_hogar.png"},{"id":"doc-7","category":"Parrillas","title":"Parrilla DGO Full","description":"Canales de DGO Full.","url":"blob:null/69afec8a-e7a5-422b-ad20-f8824cd8b822","noteText":"unnamed.jpg"},{"id":"doc-1796000624847","category":"Otros","title":"Nuevo Documento","description":"","url":"","noteText":""},{"id":"doc-1796000627118","category":"Otros","title":"Nuevo Documento","description":"","url":"","noteText":""},{"id":"doc-1796000654559","category":"Otros","title":"Nuevo Documento","description":"","url":"","noteText":""},{"id":"doc-1796000659503","category":"Otros","title":"Nuevo Documento","description":"","url":"","noteText":""},{"id":"doc-1796000660663","category":"Otros","title":"Nuevo Documento","description":"","url":"","noteText":""}],"activeDocFilter":"Todos","isEditing":false};</script>
+
+</body></html>
