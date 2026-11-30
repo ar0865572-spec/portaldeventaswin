@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal de Ventas — J&amp;M TELECOM</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #f4f6f9;
+      color: #0f172a;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
+    }
+
+    .surface-card {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+
+    .surface-panel {
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+    }
+
+    .nav-tab-btn {
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+    }
+
+    .nav-tab-active {
+      background-color: #0f294a;
+      color: #ffffff;
+      box-shadow: 0 4px 10px rgba(15, 41, 74, 0.18);
+    }
+
+    .nav-tab-idle {
+      color: #475569;
+      background-color: #f8fafc;
+      border-color: #e2e8f0;
+    }
+
+    .nav-tab-idle:hover {
+      background-color: #eef2f7;
+      color: #0f172a;
+    }
+
+    .action-btn-primary {
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid #0f294a;
+      background-color: #0f294a;
+      color: #ffffff;
+      transition: background-color 0.15s ease;
+      cursor: pointer;
+    }
+
+    .action-btn-primary:hover {
+      background-color: #183b69;
+    }
+
+    .action-btn-accent {
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid #0284c7;
+      background-color: #0284c7;
+      color: #ffffff;
+      transition: background-color 0.15s ease;
+      cursor: pointer;
+    }
+
+    .action-btn-accent:hover {
+      background-color: #0369a1;
+    }
+
+    .action-btn-secondary {
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid #cbd5e1;
+      background-color: #ffffff;
+      color: #334155;
+      transition: background-color 0.15s ease;
+      cursor: pointer;
+    }
+
+    .action-btn-secondary:hover {
+      background-color: #f1f5f9;
+      color: #0f172a;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Notificaciones flotantes -->
+  <div id="toast-area" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm pointer-events-none"></div>
+
+  <!-- MODAL DE CLAVE DE ADMINISTRADOR (SOLO TÚ EDITAS) -->
+  <div id="admin-modal" onclick="if(event.target === this) closeAdminModal()" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div onclick="event.stopPropagation()" class="bg-white border border-slate-200 rounded-2xl w-full max-w-md p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+        <h3 id="admin-modal-title" class="text-base font-extrabold text-slate-900">Entrar como Administrador</h3>
+        <button type="button" onclick="closeAdminModal()" class="text-slate-400 hover:text-slate-700 p-1 rounded-lg">✕</button>
+      </div>
+
+      <p id="admin-modal-desc" class="text-xs text-slate-600 leading-relaxed">
+        Escribe tu clave para activar el modo edición. Los asesores pueden ver, descargar y copiar todo sin clave.
+      </p>
+
+      <div class="space-y-3">
+        <div>
+          <label for="admin-pass-input" class="block text-xs font-bold text-slate-700 mb-1">Clave de administrador</label>
+          <input id="admin-pass-input" type="password" onkeydown="if(event.key==='Enter') submitAdminPassword()" placeholder="Escribe tu clave..." class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-[#0284c7]" />
+        </div>
+        <p id="admin-pass-hint" class="text-[11px] text-slate-500">
+          Clave inicial por defecto: <strong class="text-slate-800">JM2026</strong> (puedes cambiarla cuando entres a editar).
+        </p>
+      </div>
+
+      <div class="flex justify-end gap-2 pt-2">
+        <button type="button" onclick="closeAdminModal()" class="action-btn-secondary">Cancelar</button>
+        <button type="button" onclick="submitAdminPassword()" class="action-btn-primary">Activar Edición</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL PARA CAMBIAR TU CLAVE DE ADMINISTRADOR -->
+  <div id="change-pass-modal" onclick="if(event.target === this) closeChangePassModal()" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div onclick="event.stopPropagation()" class="bg-white border border-slate-200 rounded-2xl w-full max-w-md p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+        <h3 class="text-base font-extrabold text-slate-900">Cambiar Clave de Edición</h3>
+        <button type="button" onclick="closeChangePassModal()" class="text-slate-400 hover:text-slate-700 p-1 rounded-lg">✕</button>
+      </div>
+
+      <div class="space-y-3">
+        <div>
+          <label for="new-admin-pass-input" class="block text-xs font-bold text-slate-700 mb-1">Nueva clave (mínimo 4 caracteres)</label>
+          <input id="new-admin-pass-input" type="text" placeholder="Ej: MiClave2026" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-[#0284c7]" />
+        </div>
+      </div>
+
+      <div class="flex justify-end gap-2 pt-2">
+        <button type="button" onclick="closeChangePassModal()" class="action-btn-secondary">Cancelar</button>
+        <button type="button" onclick="saveNewAdminPassword()" class="action-btn-accent">Guardar Nueva Clave</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CABECERA PRINCIPAL -->
+  <header class="bg-white border-b border-slate-200 px-4 sm:px-6 py-4 sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3.5">
+        <svg class="h-10 w-auto shrink-0" viewBox="0 0 250 64" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="J&amp;M TELECOM">
+          <path d="M18 12H26V36C26 42.2 21.8 46 15.6 46C11.5 46 8.5 44.2 7 41.3L13.2 37.6C14 39 15 39.6 16.1 39.6C17.5 39.6 18 38.6 18 36.2V12Z" fill="#0f294a"/>
+          <path d="M54 28C49 25 45 21.8 45 17.8C45 14.6 47.6 12.5 51.2 12.5C54.6 12.5 57 14.5 57.5 17.4L64.2 15.7C63.1 10.4 58.2 6.8 51.2 6.8C43.5 6.8 38 11.2 38 17.9C38 22.2 40.3 25.8 44.2 28.8C38.5 31.3 35.5 35.1 35.5 39.8C35.5 45.8 40.6 49.8 48.2 49.8C53.4 49.8 57.6 47.9 60.5 44.7L63.8 48.8H71.8L65.3 40.3C67.5 37.4 68.8 33.9 69.4 30H62.5C62.1 32.2 61.4 34.1 60.4 35.8L54 28ZM48.8 44.1C44.8 44.1 42.5 42.1 42.5 39.2C42.5 36.5 44.6 34.3 48.7 32.5L56.2 40.4C54.2 42.8 51.7 44.1 48.8 44.1Z" fill="#0284c7"/>
+          <path d="M77 46V12H86.5L97.5 31.8L108.5 12H118V46H110.2V25.2L99.8 42.2H95.1L84.8 25.2V46H77Z" fill="#0f294a"/>
+          <path d="M122 16C128.5 16 133 20.5 133 27" stroke="#0284c7" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M122 10.5C132 10.5 138.5 17.2 138.5 27" stroke="#0f294a" stroke-width="2.4" stroke-linecap="round"/>
+          <text x="8" y="60" fill="#0f294a" font-family="Inter, sans-serif" font-size="11" font-weight="700" letter-spacing="3.5">TELECOM</text>
+        </svg>
+        <div class="h-7 w-px bg-slate-200 hidden sm:block"></div>
+        <div>
+          <h1 id="portal-main-title" class="text-base sm:text-lg font-extrabold text-slate-900">Portal de Ventas</h1>
+          <p id="portal-main-subtitle" class="text-xs text-slate-500">Materiales, plantillas y capacitación comercial</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <span id="sync-status-pill" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600 border border-slate-200">
+          <span id="sync-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+          <span id="sync-label">Conectando...</span>
+        </span>
+
+        <button type="button" id="btn-toggle-edit" onclick="handleEditButtonClick()" class="action-btn-secondary">
+          Editar página
+        </button>
+
+        <button type="button" id="btn-save-cloud" onclick="savePortalState(true)" class="hidden action-btn-accent">
+          Publicar cambios en vivo
+        </button>
+      </div>
+    </div>
+
+    <!-- BARRA DE HERRAMIENTAS DE ADMINISTRADOR (SOLO VISIBLE AL EDITAR) -->
+    <div id="admin-toolbar" class="hidden max-w-6xl mx-auto mt-3 pt-3 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div class="flex items-center gap-2 text-slate-600 font-medium">
+        <span class="px-2 py-0.5 rounded-md bg-sky-100 text-sky-800 font-bold">Modo Edición Activo</span>
+        <span>Escribe tus propios títulos, pega enlaces o sube archivos.</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" onclick="addNewSection()" class="action-btn-secondary">
+          + Nueva pestaña / sección
+        </button>
+        <button type="button" onclick="openChangePassModal()" class="action-btn-secondary">
+          Cambiar clave
+        </button>
+        <button type="button" onclick="exportStandaloneHtml()" class="action-btn-secondary" title="Descarga una copia lista para subir como index.html si lo deseas">
+          Descargar copia (.html)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- NAVEGACIÓN POR PESTAÑAS (3 BASE + LAS QUE TÚ AGREGUES) -->
+  <nav class="bg-white border-b border-slate-200 px-4 sm:px-6">
+    <div id="tabs-bar" class="max-w-6xl mx-auto flex items-center gap-2 overflow-x-auto py-2.5"></div>
+  </nav>
+
+  <!-- CONTENIDO DINÁMICO DE LA SECCIÓN ACTIVA -->
+  <main id="section-content-area" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6"></main>
+
+  <!-- VISOR INTEGRADO PARA VER ARCHIVOS (PDF, WORD, EXCEL, IMAGEN, VIDEO) SIN SALIR -->
+  <div id="file-viewer-modal" onclick="if(event.target === this) closeFileViewer()" class="fixed inset-0 z-50 hidden bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div onclick="event.stopPropagation()" class="bg-white border border-slate-200 rounded-2xl w-full max-w-4xl p-4 sm:p-5 shadow-2xl space-y-3">
+      <div class="flex items-center justify-between gap-3 border-b border-slate-200 pb-3">
+        <h3 id="viewer-title" class="text-sm sm:text-base font-bold text-slate-900 truncate">Vista previa</h3>
+        <div class="flex items-center gap-2 shrink-0">
+          <a id="viewer-download-link" href="#" download target="_blank" rel="noopener" class="action-btn-primary no-underline">
+            Descargar
+          </a>
+          <button type="button" onclick="closeFileViewer()" class="action-btn-secondary">Cerrar</button>
+        </div>
+      </div>
+      <div id="viewer-body" class="surface-panel p-3 min-h-[340px] max-h-[75vh] overflow-auto flex items-center justify-center"></div>
+    </div>
+  </div>
+
+  <!-- FIREBASE / FIRESTORE PARA SINCRONIZACIÓN EN VIVO CON UN SOLO LINK -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const appId = 'portal-jm-telecom';
+    const userFirebaseConfig = {
+      apiKey: "AIzaSyAZuipljzeH9dULLAFW_rIwe_enQTUzowk",
+      authDomain: "portal-jm-telecom.firebaseapp.com",
+      projectId: "portal-jm-telecom",
+      storageBucket: "portal-jm-telecom.firebasestorage.app",
+      messagingSenderId: "741368900535",
+      appId: "1:741368900535:web:2a3921f984a1e42f3ad632"
+    };
+    const hasFirebaseConfig = true;
+
+    const defaultPortalState = {
+      portalTitle: 'Portal de Ventas',
+      portalSubtitle: 'Materiales, plantillas y capacitación comercial',
+      adminPassword: 'JM2026',
+      activeSectionId: 'sec-documentos',
+      sections: [
+        {
+          id: 'sec-documentos',
+          tabTitle: '1. Documentos',
+          description: '',
+          blocks: [
+            {
+              id: 'blk-doc-1',
+              type: 'file',
+              title: '',
+              description: '',
+              fileType: 'PDF / Documento',
+              url: '',
+              fileName: ''
+            }
+          ]
+        },
+        {
+          id: 'sec-plantilla',
+          tabTitle: '2. Plantilla',
+          description: '',
+          blocks: [
+            {
+              id: 'blk-tpl-1',
+              type: 'copyText',
+              title: '',
+              description: '',
+              content: ''
+            },
+            {
+              id: 'blk-tpl-2',
+              type: 'file',
+              title: '',
+              description: '',
+              fileType: 'Excel / Archivo',
+              url: '',
+              fileName: ''
+            }
+          ]
+        },
+        {
+          id: 'sec-vender',
+          tabTitle: '3. Vender y cerrar',
+          description: '',
+          blocks: [
+            {
+              id: 'blk-vid-1',
+              type: 'video',
+              title: '',
+              description: '',
+              url: '',
+              fileName: ''
+            },
+            {
+              id: 'blk-doc-equipo',
+              type: 'file',
+              title: '',
+              description: '',
+              fileType: 'Documento / PDF / Word',
+              url: '',
+              fileName: ''
+            }
+          ]
+        }
+      ]
+    };
+
+    let state = JSON.parse(JSON.stringify(defaultPortalState));
+    if (window.__EMBEDDED_PORTAL_STATE__) {
+      state = Object.assign(state, window.__EMBEDDED_PORTAL_STATE__);
+    }
+
+    let isEditing = false;
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+    let portalDocRef = null;
+
+    function setSyncStatus(mode, text) {
+      const dot = document.getElementById('sync-dot');
+      const label = document.getElementById('sync-label');
+      if (!dot || !label) return;
+      label.textContent = text;
+      if (mode === 'live') {
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-500';
+      } else if (mode === 'local') {
+        dot.className = 'w-2 h-2 rounded-full bg-sky-500';
+      } else {
+        dot.className = 'w-2 h-2 rounded-full bg-amber-400';
+      }
+    }
+
+    function showToast(msg) {
+      const area = document.getElementById('toast-area');
+      const div = document.createElement('div');
+      div.className = 'pointer-events-auto bg-[#0f294a] text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-lg transition-opacity duration-300';
+      div.textContent = msg;
+      area.appendChild(div);
+      setTimeout(() => {
+        div.style.opacity = '0';
+        setTimeout(() => div.remove(), 300);
+      }, 2800);
+    }
+
+    async function initCloudSync() {
+      if (!hasFirebaseConfig) {
+        setSyncStatus('local', 'Modo autónomo listo');
+        renderAll();
+        return;
+      }
+
+      try {
+        const firebaseConfig = (typeof __firebase_config !== 'undefined' && __firebase_config)
+          ? JSON.parse(__firebase_config)
+          : userFirebaseConfig;
+        const app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+        currentUser = auth.currentUser;
+
+        if (!currentUser) {
+          setSyncStatus('local', 'Modo local');
+          renderAll();
+          return;
+        }
+
+        portalDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'portal_config', 'main');
+
+        onSnapshot(
+          portalDocRef,
+          (snap) => {
+            if (snap.exists()) {
+              const cloudData = snap.data();
+              if (cloudData && cloudData.payload) {
+                const parsed = JSON.parse(cloudData.payload);
+                const keepActiveTab = state.activeSectionId;
+                state = Object.assign({}, defaultPortalState, parsed);
+                if (state.sections.some(s => s.id === keepActiveTab)) {
+                  state.activeSectionId = keepActiveTab;
+                }
+              }
+            }
+            setSyncStatus('live', 'Sincronizado en vivo');
+            if (!isEditing) {
+              renderAll();
+            }
+          },
+          (err) => {
+            console.warn('Error de lectura en vivo:', err);
+            if (err && (err.code === 'permission-denied' || String(err.message || '').includes('permissions'))) {
+              portalDocRef = null;
+              setSyncStatus('local', 'Modo local (revisar reglas Firestore)');
+              showToast('Permisos de Firestore pendientes: guarda/publica usando "Descargar copia (.html)" o habilita reglas en Firebase.');
+            } else {
+              setSyncStatus('local', 'Modo local');
+            }
+            renderAll();
+          }
+        );
+      } catch (err) {
+        console.warn('Error inicializando nube:', err);
+        portalDocRef = null;
+        setSyncStatus('local', 'Modo local');
+        renderAll();
+      }
+    }
+
+    window.savePortalState = async function(notify = false) {
+      if (db && currentUser && portalDocRef) {
+        try {
+          const serialized = JSON.stringify(state);
+          if (serialized.length > 900000) {
+            showToast('Aviso: para archivos pesados usa enlaces de Google Drive o YouTube.');
+            return;
+          }
+          await setDoc(portalDocRef, {
+            payload: serialized,
+            updatedAt: Date.now()
+          });
+          setSyncStatus('live', 'Cambios publicados en vivo');
+          if (notify) showToast('Cambios publicados. Todos los que abran el link lo verán al instante.');
+        } catch (err) {
+          console.warn('Error al publicar en Firestore:', err);
+          if (err && (err.code === 'permission-denied' || String(err.message || '').includes('permissions'))) {
+            portalDocRef = null;
+            setSyncStatus('local', 'Modo local (revisar reglas Firestore)');
+            showToast('Firestore bloqueó la escritura por permisos. Usa "Descargar copia (.html)" o actualiza las reglas en Firebase.');
+          } else {
+            showToast('Error al publicar: si subiste un archivo muy grande, usa un enlace de Google Drive.');
+          }
+        }
+      } else {
+        if (notify) showToast('Cambios guardados en esta sesión. Usa "Descargar copia (.html)" para subirlo.');
+      }
+    };
+
+    window.handleEditButtonClick = function() {
+      if (isEditing) {
+        isEditing = false;
+        updateEditUI();
+        window.savePortalState(true);
+        renderAll();
+      } else {
+        document.getElementById('admin-pass-input').value = '';
+        document.getElementById('admin-modal').classList.remove('hidden');
+        setTimeout(() => document.getElementById('admin-pass-input').focus(), 50);
+      }
+    };
+
+    window.closeAdminModal = function() {
+      document.getElementById('admin-modal').classList.add('hidden');
+    };
+
+    window.submitAdminPassword = function() {
+      const entered = (document.getElementById('admin-pass-input').value || '').trim();
+      const expected = (state.adminPassword || 'JM2026').trim();
+      if (entered === expected) {
+        isEditing = true;
+        closeAdminModal();
+        updateEditUI();
+        renderAll();
+        showToast('Modo edición activado.');
+      } else {
+        showToast('Clave incorrecta. Intenta de nuevo.');
+      }
+    };
+
+    window.openChangePassModal = function() {
+      document.getElementById('new-admin-pass-input').value = state.adminPassword || 'JM2026';
+      document.getElementById('change-pass-modal').classList.remove('hidden');
+    };
+
+    window.closeChangePassModal = function() {
+      document.getElementById('change-pass-modal').classList.add('hidden');
+    };
+
+    window.saveNewAdminPassword = function() {
+      const nextPass = (document.getElementById('new-admin-pass-input').value || '').trim();
+      if (nextPass.length < 4) {
+        showToast('La clave debe tener al menos 4 caracteres.');
+        return;
+      }
+      state.adminPassword = nextPass;
+      closeChangePassModal();
+      window.savePortalState(true);
+    };
+
+    function updateEditUI() {
+      const btn = document.getElementById('btn-toggle-edit');
+      const saveBtn = document.getElementById('btn-save-cloud');
+      const toolbar = document.getElementById('admin-toolbar');
+      const titleEl = document.getElementById('portal-main-title');
+      const subEl = document.getElementById('portal-main-subtitle');
+
+      if (isEditing) {
+        btn.textContent = 'Salir de edición';
+        btn.className = 'action-btn-primary';
+        saveBtn.classList.remove('hidden');
+        toolbar.classList.remove('hidden');
+        titleEl.contentEditable = 'true';
+        subEl.contentEditable = 'true';
+        titleEl.onblur = () => { state.portalTitle = titleEl.textContent.trim() || 'Portal de Ventas'; };
+        subEl.onblur = () => { state.portalSubtitle = subEl.textContent.trim(); };
+      } else {
+        btn.textContent = 'Editar página';
+        btn.className = 'action-btn-secondary';
+        saveBtn.classList.add('hidden');
+        toolbar.classList.add('hidden');
+        titleEl.contentEditable = 'false';
+        subEl.contentEditable = 'false';
+      }
+    }
+
+    window.selectSection = function(secId) {
+      state.activeSectionId = secId;
+      renderAll();
+    };
+
+    window.addNewSection = function() {
+      const nextNum = state.sections.length + 1;
+      const newSec = {
+        id: 'sec-' + Date.now(),
+        tabTitle: `${nextNum}. Nueva sección`,
+        description: '',
+        blocks: []
+      };
+      state.sections.push(newSec);
+      state.activeSectionId = newSec.id;
+      renderAll();
+      showToast('Nueva sección creada. Escribe el título que quieras.');
+    };
+
+    window.renameSection = function(secId, newTitle) {
+      const sec = state.sections.find(s => s.id === secId);
+      if (sec) {
+        sec.tabTitle = (newTitle || '').trim() || 'Sección';
+      }
+    };
+
+    window.updateSectionDesc = function(secId, newDesc) {
+      const sec = state.sections.find(s => s.id === secId);
+      if (sec) {
+        sec.description = (newDesc || '').trim();
+      }
+    };
+
+    window.deleteSection = function(secId) {
+      if (state.sections.length <= 1) {
+        showToast('Debe quedar al menos una sección en el portal.');
+        return;
+      }
+      state.sections = state.sections.filter(s => s.id !== secId);
+      state.activeSectionId = state.sections[0].id;
+      renderAll();
+      showToast('Sección eliminada.');
+    };
+
+    window.addBlockToActiveSection = function(type) {
+      const sec = state.sections.find(s => s.id === state.activeSectionId);
+      if (!sec) return;
+
+      const block = {
+        id: 'blk-' + Date.now(),
+        type,
+        title: '',
+        description: '',
+        url: '',
+        fileName: '',
+        content: ''
+      };
+      sec.blocks.push(block);
+      renderSectionContent();
+    };
+
+    window.removeBlock = function(secId, blockId) {
+      const sec = state.sections.find(s => s.id === secId);
+      if (!sec) return;
+      sec.blocks = sec.blocks.filter(b => b.id !== blockId);
+      renderSectionContent();
+    };
+
+    window.updateBlockField = function(secId, blockId, field, value) {
+      const sec = state.sections.find(s => s.id === secId);
+      const blk = sec?.blocks.find(b => b.id === blockId);
+      if (blk) {
+        blk[field] = value;
+      }
+    };
+
+    window.handleBlockFileUpload = function(secId, blockId, event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const sec = state.sections.find(s => s.id === secId);
+      const blk = sec?.blocks.find(b => b.id === blockId);
+      if (!blk) return;
+
+      blk.fileName = file.name;
+      if (!blk.title) {
+        blk.title = file.name.replace(/\.[^/.]+$/, '');
+      }
+
+      if (file.size <= 450 * 1024) {
+        const reader = new FileReader();
+        reader.onload = () => {
+          blk.url = String(reader.result || '');
+          renderSectionContent();
+          showToast(`"${file.name}" cargado. Pulsa "Publicar cambios en vivo" para que todos lo vean.`);
+        };
+        reader.readAsDataURL(file);
+      } else {
+        blk.url = URL.createObjectURL(file);
+        renderSectionContent();
+        showToast(`"${file.name}" pesa más de 450 KB. Para que todos lo vean en cualquier dispositivo, súbelo a Google Drive y pega el enlace aquí.`);
+      }
+    };
+
+    window.copyBlockText = function(secId, blockId) {
+      const sec = state.sections.find(s => s.id === secId);
+      const blk = sec?.blocks.find(b => b.id === blockId);
+      const text = blk?.content || '';
+      if (!text.trim()) {
+        showToast('Este bloque aún no tiene texto para copiar.');
+        return;
+      }
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast('Texto copiado al portapapeles.');
+    };
+
+    function normalizeDriveUrl(rawUrl) {
+      const url = (rawUrl || '').trim();
+      const driveFileMatch = url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+      if (driveFileMatch) {
+        return {
+          embed: `https://drive.google.com/file/d/${driveFileMatch[1]}/preview`,
+          download: `https://drive.google.com/uc?export=download&id=${driveFileMatch[1]}`
+        };
+      }
+      const docsMatch = url.match(/docs\.google\.com\/(document|spreadsheets|presentation)\/d\/([a-zA-Z0-9_-]+)/);
+      if (docsMatch) {
+        const kind = docsMatch[1];
+        const id = docsMatch[2];
+        const ext = kind === 'spreadsheets' ? 'xlsx' : kind === 'document' ? 'docx' : 'pptx';
+        return {
+          embed: `https://docs.google.com/${kind}/d/${id}/preview`,
+          download: `https://docs.google.com/${kind}/d/${id}/export?format=${ext}`
+        };
+      }
+      const ytMatch = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([A-Za-z0-9_-]{6,})/);
+      if (ytMatch) {
+        return {
+          embed: `https://www.youtube.com/embed/${ytMatch[1]}`,
+          download: url,
+          isYoutube: true
+        };
+      }
+      return { embed: url, download: url };
+    }
+
+    window.openFileViewer = function(secId, blockId) {
+      const sec = state.sections.find(s => s.id === secId);
+      const blk = sec?.blocks.find(b => b.id === blockId);
+      if (!blk) return;
+
+      const modal = document.getElementById('file-viewer-modal');
+      const titleEl = document.getElementById('viewer-title');
+      const bodyEl = document.getElementById('viewer-body');
+      const dlLink = document.getElementById('viewer-download-link');
+
+      titleEl.textContent = blk.title || blk.fileName || 'Archivo';
+      modal.classList.remove('hidden');
+
+      const rawUrl = (blk.url || '').trim();
+      if (!rawUrl) {
+        dlLink.classList.add('hidden');
+        bodyEl.innerHTML = `<div class="text-center text-xs text-slate-500 p-6">Aún no se ha cargado ningún archivo o enlace en este bloque.</div>`;
+        return;
+      }
+
+      const info = normalizeDriveUrl(rawUrl);
+      dlLink.href = info.download;
+      dlLink.download = blk.fileName || blk.title || 'archivo';
+      dlLink.classList.remove('hidden');
+
+      if (rawUrl.startsWith('data:image/') || /\.(png|jpg|jpeg|webp|gif|svg)(\?|$)/i.test(rawUrl)) {
+        bodyEl.innerHTML = `<img src="${rawUrl}" alt="${titleEl.textContent}" class="max-h-[70vh] rounded-xl object-contain" />`;
+      } else if (rawUrl.startsWith('data:video/') || /\.(mp4|webm|ogg)(\?|$)/i.test(rawUrl)) {
+        bodyEl.innerHTML = `<video src="${rawUrl}" controls class="w-full max-h-[70vh] rounded-xl bg-black"></video>`;
+      } else if (info.isYoutube) {
+        bodyEl.innerHTML = `<iframe src="${info.embed}" class="w-full aspect-video rounded-xl border border-slate-200 bg-black" allowfullscreen></iframe>`;
+      } else if (/\.(doc|docx|xls|xlsx|ppt|pptx)(\?|$)/i.test(rawUrl) && rawUrl.startsWith('http')) {
+        const officeViewer = `https://view.officeapps.live.com/op/embed.aspx?src=${encodeURIComponent(rawUrl)}`;
+        bodyEl.innerHTML = `<iframe src="${officeViewer}" class="w-full h-[68vh] rounded-xl border border-slate-200 bg-white"></iframe>`;
+      } else {
+        bodyEl.innerHTML = `<iframe src="${info.embed}" class="w-full h-[68vh] rounded-xl border border-slate-200 bg-white"></iframe>`;
+      }
+    };
+
+    window.closeFileViewer = function() {
+      document.getElementById('file-viewer-modal').classList.add('hidden');
+      document.getElementById('viewer-body').innerHTML = '';
+    };
+
+    window.triggerBlockDownload = function(secId, blockId) {
+      const sec = state.sections.find(s => s.id === secId);
+      const blk = sec?.blocks.find(b => b.id === blockId);
+      if (!blk || !blk.url) {
+        showToast('No hay archivo cargado para descargar.');
+        return;
+      }
+      const info = normalizeDriveUrl(blk.url);
+      const a = document.createElement('a');
+      a.href = info.download;
+      a.download = blk.fileName || blk.title || 'archivo';
+      a.target = '_blank';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    };
+
+    function renderAll() {
+      document.getElementById('portal-main-title').textContent = state.portalTitle || 'Portal de Ventas';
+      document.getElementById('portal-main-subtitle').textContent = state.portalSubtitle || '';
+      renderTabs();
+      renderSectionContent();
+    }
+
+    function renderTabs() {
+      const bar = document.getElementById('tabs-bar');
+      bar.innerHTML = state.sections.map(sec => {
+        const active = sec.id === state.activeSectionId;
+        return `
+          <div class="inline-flex items-center gap-1 shrink-0">
+            <button type="button"
+              onclick="selectSection('${sec.id}')"
+              ${isEditing ? `contenteditable="true" onblur="renameSection('${sec.id}', this.textContent)"` : ''}
+              class="nav-tab-btn ${active ? 'nav-tab-active' : 'nav-tab-idle'} whitespace-nowrap">
+              ${sec.tabTitle || 'Sección'}
+            </button>
+            ${isEditing && state.sections.length > 1 ? `
+              <button type="button" onclick="deleteSection('${sec.id}')" title="Eliminar sección" class="px-2 py-1 rounded-lg text-xs font-bold text-red-600 hover:bg-red-50">✕</button>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderSectionContent() {
+      const area = document.getElementById('section-content-area');
+      const sec = state.sections.find(s => s.id === state.activeSectionId) || state.sections[0];
+      if (!sec) return;
+
+      const addButtonsHtml = isEditing ? `
+        <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-slate-200">
+          <span class="text-xs font-bold text-slate-600 mr-1">Agregar bloque:</span>
+          <button type="button" onclick="addBlockToActiveSection('file')" class="action-btn-secondary">
+            + Archivo (PDF / Word / Excel / Imagen)
+          </button>
+          <button type="button" onclick="addBlockToActiveSection('copyText')" class="action-btn-secondary">
+            + Texto para copiar (Plantilla / Guion)
+          </button>
+          <button type="button" onclick="addBlockToActiveSection('video')" class="action-btn-secondary">
+            + Video (YouTube / Drive / MP4)
+          </button>
+        </div>
+      ` : '';
+
+      const blocksHtml = sec.blocks.length === 0
+        ? `<div class="surface-panel p-8 text-center text-xs text-slate-500">
+            Esta sección está vacía. ${isEditing ? 'Usa los botones de arriba para agregar archivos, textos para copiar o videos.' : 'Activa "Editar página" arriba para agregar contenido.'}
+          </div>`
+        : `<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${sec.blocks.map(blk => renderBlockCard(sec.id, blk)).join('')}
+          </div>`;
+
+      area.innerHTML = `
+        <div class="surface-card p-5 sm:p-6 space-y-5">
+          <div class="space-y-1">
+            <h2 ${isEditing ? `contenteditable="true" onblur="renameSection('${sec.id}', this.textContent); renderTabs();"` : ''} class="text-base sm:text-lg font-extrabold text-slate-900">
+              ${sec.tabTitle || 'Sección'}
+            </h2>
+            ${(sec.description || isEditing) ? `
+              <p ${isEditing ? `contenteditable="true" onblur="updateSectionDesc('${sec.id}', this.textContent)"` : ''}
+                 data-placeholder="Escribe una descripción opcional para esta sección..."
+                 class="text-xs text-slate-500 min-h-[18px]">
+                ${sec.description || (isEditing ? 'Haz clic aquí para escribir una descripción de esta sección...' : '')}
+              </p>
+            ` : ''}
+            ${addButtonsHtml}
+          </div>
+
+          ${blocksHtml}
+        </div>
+      `;
+    }
+
+    function renderBlockCard(secId, blk) {
+      const deleteBtn = isEditing
+        ? `<button type="button" onclick="removeBlock('${secId}', '${blk.id}')" class="text-[11px] font-bold text-red-600 hover:underline">Quitar</button>`
+        : '';
+
+      const titleField = isEditing
+        ? `<input type="text" value="${escapeHtml(blk.title)}" onchange="updateBlockField('${secId}', '${blk.id}', 'title', this.value)" placeholder="Escribe aquí el título..." class="w-full bg-white border border-slate-300 rounded-lg px-3 py-1.5 text-sm font-bold text-slate-900 focus:outline-none focus:border-[#0284c7]" />`
+        : (blk.title ? `<h3 class="text-sm font-bold text-slate-900">${escapeHtml(blk.title)}</h3>` : '');
+
+      const descField = isEditing
+        ? `<input type="text" value="${escapeHtml(blk.description)}" onchange="updateBlockField('${secId}', '${blk.id}', 'description', this.value)" placeholder="Descripción o nota (opcional)..." class="w-full bg-white border border-slate-300 rounded-lg px-3 py-1.5 text-xs text-slate-700 focus:outline-none focus:border-[#0284c7]" />`
+        : (blk.description ? `<p class="text-xs text-slate-500">${escapeHtml(blk.description)}</p>` : '');
+
+      if (blk.type === 'copyText') {
+        return `
+          <div class="surface-panel p-4 flex flex-col justify-between gap-3">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-[#0f294a]">Texto / Plantilla</span>
+                <div class="flex items-center gap-2">
+                  <button type="button" onclick="copyBlockText('${secId}', '${blk.id}')" class="action-btn-primary">Copiar</button>
+                  ${deleteBtn}
+                </div>
+              </div>
+              ${titleField}
+              ${descField}
+              ${isEditing
+                ? `<textarea rows="7" onchange="updateBlockField('${secId}', '${blk.id}', 'content', this.value)" placeholder="Escribe o pega aquí la plantilla o texto que los asesores van a copiar..." class="w-full bg-white border border-slate-300 rounded-xl p-3 text-xs font-mono text-slate-800 focus:outline-none focus:border-[#0284c7]">${escapeHtml(blk.content)}</textarea>`
+                : `<pre class="bg-white border border-slate-200 rounded-xl p-3.5 text-xs font-mono text-slate-800 whitespace-pre-wrap leading-relaxed max-h-[260px] overflow-y-auto">${escapeHtml(blk.content || 'Sin contenido aún.')}</pre>`
+              }
+            </div>
+          </div>
+        `;
+      }
+
+      if (blk.type === 'video') {
+        const info = blk.url ? normalizeDriveUrl(blk.url) : null;
+        let playerHtml = `<div class="aspect-video rounded-xl bg-slate-900 flex items-center justify-center p-4 text-center text-xs text-slate-400">
+          ${isEditing ? 'Pega abajo el enlace de YouTube / Google Drive o sube un video.' : 'Video pendiente de publicar.'}
+        </div>`;
+
+        if (blk.url) {
+          if (info.isYoutube || blk.url.includes('drive.google.com')) {
+            playerHtml = `<div class="aspect-video rounded-xl overflow-hidden bg-black border border-slate-200">
+              <iframe src="${info.embed}" class="w-full h-full" allowfullscreen loading="lazy"></iframe>
+            </div>`;
+          } else {
+            playerHtml = `<div class="aspect-video rounded-xl overflow-hidden bg-black border border-slate-200">
+              <video src="${blk.url}" controls class="w-full h-full"></video>
+            </div>`;
+          }
+        }
+
+        return `
+          <div class="surface-panel p-4 flex flex-col justify-between gap-3">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-[#0284c7]">Video</span>
+                ${deleteBtn}
+              </div>
+              ${titleField}
+              ${descField}
+              ${playerHtml}
+            </div>
+
+            ${isEditing ? `
+              <div class="space-y-2 pt-2 border-t border-slate-200">
+                <input type="text" value="${blk.url && blk.url.startsWith('data:') ? '' : escapeHtml(blk.url)}" onchange="updateBlockField('${secId}', '${blk.id}', 'url', this.value); renderSectionContent();" placeholder="Pega enlace de YouTube, Google Drive o MP4..." class="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs" />
+                <label class="action-btn-secondary inline-block">
+                  Subir archivo de video
+                  <input type="file" accept="video/*" class="hidden" onchange="handleBlockFileUpload('${secId}', '${blk.id}', event)" />
+                </label>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }
+
+      return `
+        <div class="surface-panel p-4 flex flex-col justify-between gap-3.5">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-[#0369a1]">Archivo / Documento</span>
+              ${deleteBtn}
+            </div>
+            ${titleField}
+            ${descField}
+            ${blk.fileName ? `<p class="text-[11px] text-slate-500">Archivo: <strong class="text-slate-700">${escapeHtml(blk.fileName)}</strong></p>` : ''}
+          </div>
+
+          ${isEditing ? `
+            <div class="space-y-2 pt-2 border-t border-slate-200">
+              <input type="text" value="${blk.url && blk.url.startsWith('data:') ? '' : escapeHtml(blk.url)}" onchange="updateBlockField('${secId}', '${blk.id}', 'url', this.value); renderSectionContent();" placeholder="Pega enlace de Google Drive (PDF, Word, Excel, Imagen)..." class="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs" />
+              <label class="action-btn-secondary inline-block">
+                Subir archivo (PDF / Word / Excel / Imagen)
+                <input type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.csv,.ppt,.pptx,.txt,image/*,video/*" class="hidden" onchange="handleBlockFileUpload('${secId}', '${blk.id}', event)" />
+              </label>
+            </div>
+          ` : ''}
+
+          <div class="flex items-center gap-2 pt-1">
+            <button type="button" onclick="openFileViewer('${secId}', '${blk.id}')" class="action-btn-secondary flex-1">
+              Ver
+            </button>
+            <button type="button" onclick="triggerBlockDownload('${secId}', '${blk.id}')" class="action-btn-primary flex-1">
+              Descargar
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    window.exportStandaloneHtml = function() {
+      const clone = document.documentElement.cloneNode(true);
+      const embedTag = clone.querySelector('#embedded-state-script');
+      if (embedTag) {
+        embedTag.textContent = `window.__EMBEDDED_PORTAL_STATE__ = ${JSON.stringify(state)};`;
+      }
+      const html = '<!DOCTYPE html>\n' + clone.outerHTML;
+      const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'index.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Descargado como index.html.');
+    };
+
+    initCloudSync();
+  </script>
+  <script id="embedded-state-script"></script>
+</body>
+</html>
