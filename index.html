@@ -204,7 +204,7 @@
           <span id="sync-label">Conectando...</span>
         </span>
 
-        <button type="button" id="btn-toggle-edit" onclick="handleEditButtonClick()" class="action-btn-secondary">
+        <button type="button" id="btn-toggle-edit" onclick="handleEditButtonClick()" class="hidden action-btn-secondary">
           Editar página
         </button>
 
@@ -551,12 +551,23 @@
         subEl.onblur = () => { state.portalSubtitle = subEl.textContent.trim(); };
       } else {
         btn.textContent = 'Editar página';
-        btn.className = 'action-btn-secondary';
+        btn.className = 'hidden action-btn-secondary';
         saveBtn.classList.add('hidden');
         toolbar.classList.add('hidden');
         titleEl.contentEditable = 'false';
         subEl.contentEditable = 'false';
       }
+    }
+
+    // Atajo secreto solo para ti: presiona Ctrl + Shift + E o abre el link con ?admin=1
+    document.addEventListener('keydown', (e) => {
+      if (e.ctrlKey && e.shiftKey && (e.key === 'E' || e.key === 'e')) {
+        e.preventDefault();
+        window.handleEditButtonClick();
+      }
+    });
+    if (new URLSearchParams(window.location.search).get('admin') === '1') {
+      setTimeout(() => window.handleEditButtonClick(), 400);
     }
 
     window.selectSection = function(secId) {
@@ -819,7 +830,7 @@
 
       const blocksHtml = sec.blocks.length === 0
         ? `<div class="surface-panel p-8 text-center text-xs text-slate-500">
-            Esta sección está vacía. ${isEditing ? 'Usa los botones de arriba para agregar archivos, textos para copiar o videos.' : 'Activa "Editar página" arriba para agregar contenido.'}
+            Esta sección aún no tiene elementos publicados.
           </div>`
         : `<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             ${sec.blocks.map(blk => renderBlockCard(sec.id, blk)).join('')}
