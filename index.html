@@ -45,7 +45,7 @@
     }
 
     .nav-tab-active {
-      background-color: #0f294a;
+      background-color: #111111;
       color: #ffffff;
       box-shadow: 0 4px 10px rgba(15, 41, 74, 0.18);
     }
@@ -66,15 +66,15 @@
       border-radius: 10px;
       font-size: 12px;
       font-weight: 600;
-      border: 1px solid #0f294a;
-      background-color: #0f294a;
+      border: 1px solid #111111;
+      background-color: #111111;
       color: #ffffff;
       transition: background-color 0.15s ease;
       cursor: pointer;
     }
 
     .action-btn-primary:hover {
-      background-color: #183b69;
+      background-color: #262626;
     }
 
     .action-btn-accent {
@@ -82,15 +82,15 @@
       border-radius: 10px;
       font-size: 12px;
       font-weight: 600;
-      border: 1px solid #0284c7;
-      background-color: #0284c7;
+      border: 1px solid #FF5A00;
+      background-color: #FF5A00;
       color: #ffffff;
       transition: background-color 0.15s ease;
       cursor: pointer;
     }
 
     .action-btn-accent:hover {
-      background-color: #0369a1;
+      background-color: #E04E00;
     }
 
     .action-btn-secondary {
@@ -143,7 +143,7 @@
       <div class="space-y-3">
         <div>
           <label for="admin-pass-input" class="block text-xs font-bold text-slate-700 mb-1">Clave de administrador</label>
-          <input id="admin-pass-input" type="password" onkeydown="if(event.key==='Enter') submitAdminPassword()" placeholder="Escribe tu clave..." class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-[#0284c7]" />
+          <input id="admin-pass-input" type="password" onkeydown="if(event.key==='Enter') submitAdminPassword()" placeholder="Escribe tu clave..." class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-[#FF5A00]" />
         </div>
         <p id="admin-pass-hint" class="text-[11px] text-slate-500">
           Clave inicial por defecto: <strong class="text-slate-800">JM2026</strong> (puedes cambiarla cuando entres a editar).
@@ -168,7 +168,7 @@
       <div class="space-y-3">
         <div>
           <label for="new-admin-pass-input" class="block text-xs font-bold text-slate-700 mb-1">Nueva clave (mínimo 4 caracteres)</label>
-          <input id="new-admin-pass-input" type="text" placeholder="Ej: MiClave2026" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-[#0284c7]" />
+          <input id="new-admin-pass-input" type="text" placeholder="Ej: MiClave2026" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-[#FF5A00]" />
         </div>
       </div>
 
@@ -184,12 +184,12 @@
     <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-4">
       <div class="flex items-center gap-3.5">
         <svg class="h-10 w-auto shrink-0" viewBox="0 0 250 64" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="J&amp;M TELECOM">
-          <path d="M18 12H26V36C26 42.2 21.8 46 15.6 46C11.5 46 8.5 44.2 7 41.3L13.2 37.6C14 39 15 39.6 16.1 39.6C17.5 39.6 18 38.6 18 36.2V12Z" fill="#0f294a"/>
-          <path d="M54 28C49 25 45 21.8 45 17.8C45 14.6 47.6 12.5 51.2 12.5C54.6 12.5 57 14.5 57.5 17.4L64.2 15.7C63.1 10.4 58.2 6.8 51.2 6.8C43.5 6.8 38 11.2 38 17.9C38 22.2 40.3 25.8 44.2 28.8C38.5 31.3 35.5 35.1 35.5 39.8C35.5 45.8 40.6 49.8 48.2 49.8C53.4 49.8 57.6 47.9 60.5 44.7L63.8 48.8H71.8L65.3 40.3C67.5 37.4 68.8 33.9 69.4 30H62.5C62.1 32.2 61.4 34.1 60.4 35.8L54 28ZM48.8 44.1C44.8 44.1 42.5 42.1 42.5 39.2C42.5 36.5 44.6 34.3 48.7 32.5L56.2 40.4C54.2 42.8 51.7 44.1 48.8 44.1Z" fill="#0284c7"/>
-          <path d="M77 46V12H86.5L97.5 31.8L108.5 12H118V46H110.2V25.2L99.8 42.2H95.1L84.8 25.2V46H77Z" fill="#0f294a"/>
-          <path d="M122 16C128.5 16 133 20.5 133 27" stroke="#0284c7" stroke-width="2.4" stroke-linecap="round"/>
-          <path d="M122 10.5C132 10.5 138.5 17.2 138.5 27" stroke="#0f294a" stroke-width="2.4" stroke-linecap="round"/>
-          <text x="8" y="60" fill="#0f294a" font-family="Inter, sans-serif" font-size="11" font-weight="700" letter-spacing="3.5">TELECOM</text>
+          <path d="M18 12H26V36C26 42.2 21.8 46 15.6 46C11.5 46 8.5 44.2 7 41.3L13.2 37.6C14 39 15 39.6 16.1 39.6C17.5 39.6 18 38.6 18 36.2V12Z" fill="#111111"/>
+          <path d="M54 28C49 25 45 21.8 45 17.8C45 14.6 47.6 12.5 51.2 12.5C54.6 12.5 57 14.5 57.5 17.4L64.2 15.7C63.1 10.4 58.2 6.8 51.2 6.8C43.5 6.8 38 11.2 38 17.9C38 22.2 40.3 25.8 44.2 28.8C38.5 31.3 35.5 35.1 35.5 39.8C35.5 45.8 40.6 49.8 48.2 49.8C53.4 49.8 57.6 47.9 60.5 44.7L63.8 48.8H71.8L65.3 40.3C67.5 37.4 68.8 33.9 69.4 30H62.5C62.1 32.2 61.4 34.1 60.4 35.8L54 28ZM48.8 44.1C44.8 44.1 42.5 42.1 42.5 39.2C42.5 36.5 44.6 34.3 48.7 32.5L56.2 40.4C54.2 42.8 51.7 44.1 48.8 44.1Z" fill="#FF5A00"/>
+          <path d="M77 46V12H86.5L97.5 31.8L108.5 12H118V46H110.2V25.2L99.8 42.2H95.1L84.8 25.2V46H77Z" fill="#111111"/>
+          <path d="M122 16C128.5 16 133 20.5 133 27" stroke="#FF5A00" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M122 10.5C132 10.5 138.5 17.2 138.5 27" stroke="#111111" stroke-width="2.4" stroke-linecap="round"/>
+          <text x="8" y="60" fill="#111111" font-family="Inter, sans-serif" font-size="11" font-weight="700" letter-spacing="3.5">TELECOM</text>
         </svg>
         <div class="h-7 w-px bg-slate-200 hidden sm:block"></div>
         <div>
@@ -375,7 +375,7 @@
     function showToast(msg) {
       const area = document.getElementById('toast-area');
       const div = document.createElement('div');
-      div.className = 'pointer-events-auto bg-[#0f294a] text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-lg transition-opacity duration-300';
+      div.className = 'pointer-events-auto bg-[#111111] text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-lg transition-opacity duration-300';
       div.textContent = msg;
       area.appendChild(div);
       setTimeout(() => {
@@ -863,11 +863,11 @@
         : '';
 
       const titleField = isEditing
-        ? `<input type="text" value="${escapeHtml(blk.title)}" onchange="updateBlockField('${secId}', '${blk.id}', 'title', this.value)" placeholder="Escribe aquí el título..." class="w-full bg-white border border-slate-300 rounded-lg px-3 py-1.5 text-sm font-bold text-slate-900 focus:outline-none focus:border-[#0284c7]" />`
+        ? `<input type="text" value="${escapeHtml(blk.title)}" onchange="updateBlockField('${secId}', '${blk.id}', 'title', this.value)" placeholder="Escribe aquí el título..." class="w-full bg-white border border-slate-300 rounded-lg px-3 py-1.5 text-sm font-bold text-slate-900 focus:outline-none focus:border-[#FF5A00]" />`
         : (blk.title ? `<h3 class="text-sm font-bold text-slate-900">${escapeHtml(blk.title)}</h3>` : '');
 
       const descField = isEditing
-        ? `<input type="text" value="${escapeHtml(blk.description)}" onchange="updateBlockField('${secId}', '${blk.id}', 'description', this.value)" placeholder="Descripción o nota (opcional)..." class="w-full bg-white border border-slate-300 rounded-lg px-3 py-1.5 text-xs text-slate-700 focus:outline-none focus:border-[#0284c7]" />`
+        ? `<input type="text" value="${escapeHtml(blk.description)}" onchange="updateBlockField('${secId}', '${blk.id}', 'description', this.value)" placeholder="Descripción o nota (opcional)..." class="w-full bg-white border border-slate-300 rounded-lg px-3 py-1.5 text-xs text-slate-700 focus:outline-none focus:border-[#FF5A00]" />`
         : (blk.description ? `<p class="text-xs text-slate-500">${escapeHtml(blk.description)}</p>` : '');
 
       if (blk.type === 'copyText') {
@@ -875,7 +875,7 @@
           <div class="surface-panel p-4 flex flex-col justify-between gap-3">
             <div class="space-y-2">
               <div class="flex items-center justify-between gap-2">
-                <span class="text-[11px] font-bold uppercase tracking-wider text-[#0f294a]">Texto / Plantilla</span>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-[#111111]">Texto / Plantilla</span>
                 <div class="flex items-center gap-2">
                   <button type="button" onclick="copyBlockText('${secId}', '${blk.id}')" class="action-btn-primary">Copiar</button>
                   ${deleteBtn}
@@ -884,7 +884,7 @@
               ${titleField}
               ${descField}
               ${isEditing
-                ? `<textarea rows="7" onchange="updateBlockField('${secId}', '${blk.id}', 'content', this.value)" placeholder="Escribe o pega aquí la plantilla o texto que los asesores van a copiar..." class="w-full bg-white border border-slate-300 rounded-xl p-3 text-xs font-mono text-slate-800 focus:outline-none focus:border-[#0284c7]">${escapeHtml(blk.content)}</textarea>`
+                ? `<textarea rows="7" onchange="updateBlockField('${secId}', '${blk.id}', 'content', this.value)" placeholder="Escribe o pega aquí la plantilla o texto que los asesores van a copiar..." class="w-full bg-white border border-slate-300 rounded-xl p-3 text-xs font-mono text-slate-800 focus:outline-none focus:border-[#FF5A00]">${escapeHtml(blk.content)}</textarea>`
                 : `<pre class="bg-white border border-slate-200 rounded-xl p-3.5 text-xs font-mono text-slate-800 whitespace-pre-wrap leading-relaxed max-h-[260px] overflow-y-auto">${escapeHtml(blk.content || 'Sin contenido aún.')}</pre>`
               }
             </div>
@@ -914,7 +914,7 @@
           <div class="surface-panel p-4 flex flex-col justify-between gap-3">
             <div class="space-y-2">
               <div class="flex items-center justify-between gap-2">
-                <span class="text-[11px] font-bold uppercase tracking-wider text-[#0284c7]">Video</span>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-[#FF5A00]">Video</span>
                 ${deleteBtn}
               </div>
               ${titleField}
@@ -939,7 +939,7 @@
         <div class="surface-panel p-4 flex flex-col justify-between gap-3.5">
           <div class="space-y-2">
             <div class="flex items-center justify-between gap-2">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-[#0369a1]">Archivo / Documento</span>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-[#E04E00]">Archivo / Documento</span>
               ${deleteBtn}
             </div>
             ${titleField}
