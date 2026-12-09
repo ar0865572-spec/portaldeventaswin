@@ -16,22 +16,23 @@
     body {
       margin: 0;
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      background-color: #f4f6f9;
-      color: #0f172a;
+      background: linear-gradient(180deg, #fff5ef 0%, #fffaf7 45%, #f8fafc 100%);
+      color: #111111;
       -webkit-font-smoothing: antialiased;
       line-height: 1.5;
     }
 
     .surface-card {
       background-color: #ffffff;
-      border: 1px solid #e2e8f0;
+      border: 1px solid #fed7aa;
+      border-top: 4px solid #FF5A00;
       border-radius: 16px;
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+      box-shadow: 0 8px 24px rgba(255, 90, 0, 0.08);
     }
 
     .surface-panel {
-      background-color: #f8fafc;
-      border: 1px solid #e2e8f0;
+      background-color: #fff8f3;
+      border: 1px solid #fed7aa;
       border-radius: 12px;
     }
 
@@ -45,44 +46,28 @@
     }
 
     .nav-tab-active {
-      background-color: #111111;
+      background-color: #FF5A00;
       color: #ffffff;
-      box-shadow: 0 4px 12px rgba(255, 90, 0, 0.25);
-      border-color: #FF5A00;
+      box-shadow: 0 4px 14px rgba(255, 90, 0, 0.35);
+      border-color: #E04E00;
     }
 
     .nav-tab-idle {
-      color: #475569;
-      background-color: #f8fafc;
-      border-color: #e2e8f0;
+      color: #9a3412;
+      background-color: #fff7ed;
+      border-color: #fed7aa;
     }
 
     .nav-tab-idle:hover {
-      background-color: #eef2f7;
-      color: #0f172a;
+      background-color: #ffedd5;
+      color: #FF5A00;
     }
 
     .action-btn-primary {
       padding: 8px 14px;
       border-radius: 10px;
       font-size: 12px;
-      font-weight: 600;
-      border: 1px solid #111111;
-      background-color: #111111;
-      color: #ffffff;
-      transition: background-color 0.15s ease;
-      cursor: pointer;
-    }
-
-    .action-btn-primary:hover {
-      background-color: #262626;
-    }
-
-    .action-btn-accent {
-      padding: 8px 16px;
-      border-radius: 10px;
-      font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
       border: 1px solid #FF5A00;
       background-color: #FF5A00;
       color: #ffffff;
@@ -90,8 +75,24 @@
       cursor: pointer;
     }
 
-    .action-btn-accent:hover {
+    .action-btn-primary:hover {
       background-color: #E04E00;
+    }
+
+    .action-btn-accent {
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid #111111;
+      background-color: #111111;
+      color: #ffffff;
+      transition: background-color 0.15s ease;
+      cursor: pointer;
+    }
+
+    .action-btn-accent:hover {
+      background-color: #262626;
     }
 
     .action-btn-secondary {
@@ -99,16 +100,16 @@
       border-radius: 10px;
       font-size: 12px;
       font-weight: 600;
-      border: 1px solid #cbd5e1;
+      border: 1px solid #fdba74;
       background-color: #ffffff;
-      color: #334155;
+      color: #9a3412;
       transition: background-color 0.15s ease;
       cursor: pointer;
     }
 
     .action-btn-secondary:hover {
-      background-color: #f1f5f9;
-      color: #0f172a;
+      background-color: #ffedd5;
+      color: #111111;
     }
 
     ::-webkit-scrollbar {
@@ -181,36 +182,45 @@
   </div>
 
   <!-- CABECERA PRINCIPAL -->
-  <header class="bg-white border-b border-slate-200 px-4 sm:px-6 py-4 sticky top-0 z-30">
+  <header class="bg-gradient-to-r from-[#FF5A00] via-[#ff6a1a] to-[#e04800] text-white border-b border-[#c2410c] px-4 sm:px-6 py-4 sticky top-0 z-30 shadow-md">
     <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-4">
       <div class="flex flex-wrap items-center gap-3.5">
-        <!-- LOGO 1: J&M TELECOM (Colores Win) -->
-        <svg class="h-10 w-auto shrink-0" viewBox="0 0 250 64" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="J&amp;M TELECOM">
-          <path d="M18 12H26V36C26 42.2 21.8 46 15.6 46C11.5 46 8.5 44.2 7 41.3L13.2 37.6C14 39 15 39.6 16.1 39.6C17.5 39.6 18 38.6 18 36.2V12Z" fill="#111111"/>
-          <path d="M54 28C49 25 45 21.8 45 17.8C45 14.6 47.6 12.5 51.2 12.5C54.6 12.5 57 14.5 57.5 17.4L64.2 15.7C63.1 10.4 58.2 6.8 51.2 6.8C43.5 6.8 38 11.2 38 17.9C38 22.2 40.3 25.8 44.2 28.8C38.5 31.3 35.5 35.1 35.5 39.8C35.5 45.8 40.6 49.8 48.2 49.8C53.4 49.8 57.6 47.9 60.5 44.7L63.8 48.8H71.8L65.3 40.3C67.5 37.4 68.8 33.9 69.4 30H62.5C62.1 32.2 61.4 34.1 60.4 35.8L54 28ZM48.8 44.1C44.8 44.1 42.5 42.1 42.5 39.2C42.5 36.5 44.6 34.3 48.7 32.5L56.2 40.4C54.2 42.8 51.7 44.1 48.8 44.1Z" fill="#FF5A00"/>
-          <path d="M77 46V12H86.5L97.5 31.8L108.5 12H118V46H110.2V25.2L99.8 42.2H95.1L84.8 25.2V46H77Z" fill="#111111"/>
-          <path d="M122 16C128.5 16 133 20.5 133 27" stroke="#FF5A00" stroke-width="2.4" stroke-linecap="round"/>
-          <path d="M122 10.5C132 10.5 138.5 17.2 138.5 27" stroke="#111111" stroke-width="2.4" stroke-linecap="round"/>
-          <text x="8" y="60" fill="#111111" font-family="Inter, sans-serif" font-size="11" font-weight="700" letter-spacing="3.5">TELECOM</text>
-        </svg>
-
-        <div class="h-7 w-px bg-slate-200 hidden sm:block"></div>
-
-        <!-- LOGO 2: ALC (editable o reemplazable desde el modo edición o código) -->
-        <div id="alc-logo-box" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-gradient-to-r from-[#111111] to-[#FF5A00] text-white shadow-sm shrink-0">
-          <img id="alc-logo-img" src="" alt="ALC" class="hidden h-7 w-auto rounded object-contain bg-white px-1" />
-          <span id="alc-logo-text" class="text-sm font-extrabold tracking-wider">ALC</span>
+        <!-- LOGO 1: J&M TELECOM (Tipografía limpia y nítida, sin & rota) -->
+        <div class="bg-white px-3.5 py-2 rounded-xl shadow-sm flex items-center gap-2 shrink-0">
+          <svg class="h-10 w-auto shrink-0" viewBox="0 0 185 62" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="J&amp;M TELECOM">
+            <text x="6" y="40" fill="#111111" font-family="Inter, Arial, sans-serif" font-size="38" font-weight="900">J</text>
+            <text x="31" y="40" fill="#FF5A00" font-family="Inter, Arial, sans-serif" font-size="36" font-weight="900">&amp;</text>
+            <text x="61" y="40" fill="#111111" font-family="Inter, Arial, sans-serif" font-size="38" font-weight="900">M</text>
+            <path d="M98 14C104 14 108.5 18.5 108.5 24.5" stroke="#FF5A00" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M98 8.5C107.2 8.5 114 15.2 114 24.5" stroke="#111111" stroke-width="2.6" stroke-linecap="round"/>
+            <text x="8" y="56" fill="#111111" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="800" letter-spacing="3.5">TELECOM</text>
+          </svg>
         </div>
 
-        <div class="h-7 w-px bg-slate-200 hidden sm:block"></div>
+        <!-- LOGO 2: ALC CONTACT CENTER -->
+        <div id="alc-logo-box" class="bg-white px-3.5 py-2 rounded-xl shadow-sm inline-flex items-center gap-2 shrink-0">
+          <img id="alc-logo-img" src="" alt="ALC" class="hidden h-10 w-auto rounded object-contain" />
+          <svg id="alc-logo-text" class="h-10 w-auto shrink-0" viewBox="0 0 165 62" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ALC CONTACT CENTER">
+            <path d="M22 10C55 2 105 2 138 10" stroke="#FF5A00" stroke-width="3" stroke-linecap="round"/>
+            <text x="18" y="40" fill="#FF5A00" font-family="Inter, Arial, sans-serif" font-size="34" font-weight="900">A</text>
+            <text x="46" y="40" fill="#111111" font-family="Inter, Arial, sans-serif" font-size="34" font-weight="900">L</text>
+            <text x="69" y="40" fill="#FF5A00" font-family="Inter, Arial, sans-serif" font-size="34" font-weight="900">C</text>
+            <path d="M95 18C103 18 107 23 107 30C107 36 102 40 94 40" stroke="#111111" stroke-width="2.6" stroke-linecap="round"/>
+            <rect x="103" y="23" width="6" height="10" rx="2.5" fill="#111111"/>
+            <text x="14" y="53" fill="#111111" font-family="Inter, Arial, sans-serif" font-size="8.5" font-weight="800" letter-spacing="1.4">CONTACT <tspan fill="#FF5A00">CENTER</tspan></text>
+            <path d="M28 57C58 62 102 62 132 57" stroke="#FF5A00" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <div class="h-8 w-px bg-white/30 hidden sm:block"></div>
         <div>
-          <h1 id="portal-main-title" class="text-base sm:text-lg font-extrabold text-[#111111]">Portal de Ventas</h1>
-          <p id="portal-main-subtitle" class="text-xs text-slate-500">Materiales, plantillas y capacitación comercial</p>
+          <h1 id="portal-main-title" class="text-base sm:text-lg font-extrabold text-white drop-shadow-sm">Portal de Ventas</h1>
+          <p id="portal-main-subtitle" class="text-xs text-orange-100">Materiales, plantillas y capacitación comercial</p>
         </div>
       </div>
 
       <div class="flex flex-wrap items-center gap-2">
-        <span id="sync-status-pill" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600 border border-slate-200">
+        <span id="sync-status-pill" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-semibold bg-white/95 text-[#111111] border border-orange-200 shadow-sm">
           <span id="sync-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
           <span id="sync-label">Conectando...</span>
         </span>
@@ -226,9 +236,9 @@
     </div>
 
     <!-- BARRA DE HERRAMIENTAS DE ADMINISTRADOR (SOLO VISIBLE AL EDITAR) -->
-    <div id="admin-toolbar" class="hidden max-w-6xl mx-auto mt-3 pt-3 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs">
-      <div class="flex items-center gap-2 text-slate-600 font-medium">
-        <span class="px-2 py-0.5 rounded-md bg-orange-100 text-orange-800 font-bold">Modo Edición Activo</span>
+    <div id="admin-toolbar" class="hidden max-w-6xl mx-auto mt-3 pt-3 border-t border-white/25 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div class="flex items-center gap-2 text-white font-medium">
+        <span class="px-2 py-0.5 rounded-md bg-[#111111] text-white font-bold">Modo Edición Activo</span>
         <span>Escribe tus propios títulos, pega enlaces o sube archivos.</span>
       </div>
       <div class="flex flex-wrap items-center gap-2">
@@ -250,7 +260,7 @@
   </header>
 
   <!-- NAVEGACIÓN POR PESTAÑAS (3 BASE + LAS QUE TÚ AGREGUES) -->
-  <nav class="bg-white border-b border-slate-200 px-4 sm:px-6">
+  <nav class="bg-[#fff7ed] border-b border-orange-200 px-4 sm:px-6">
     <div id="tabs-bar" class="max-w-6xl mx-auto flex items-center gap-2 overflow-x-auto py-2.5"></div>
   </nav>
 
@@ -585,7 +595,7 @@
 
       if (isEditing) {
         btn.textContent = 'Salir de edición';
-        btn.className = 'action-btn-primary';
+        btn.className = 'action-btn-accent';
         saveBtn.classList.remove('hidden');
         toolbar.classList.remove('hidden');
         titleEl.contentEditable = 'true';
